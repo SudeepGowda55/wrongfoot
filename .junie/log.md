@@ -594,3 +594,36 @@ Files after the run:
 Before this run: both faults were seen in the browser on the committed files. Playing 02 at 1080x1920 showed the picture left, middle, left; playing 210 at 1280x800 showed left, middle, right, left. The white corners stood out past the arch on an open left door.
 
 Outcome: worked first time. Nine full runs headless at seven sizes (1920x1080, 1280x800, 1080x1920, 768x1024, 844x390, 390x844, 360x640), by touch and by keyboard, one after an offline reload, two with reduced motion: in every run the picture shows gates the player really used, in the right order, for going back, sweeping, switching and the named habits. The light stays inside the arch, checked in screenshots at 1280x800, 1080x1920 and 768x1024 (reduced motion). Nothing scrolls, no outside requests, "Next player" works with one tap.
+
+## slice-13-link-preview
+
+- Started 23 Dec 04:20 IST
+
+```text
+Read .junie/guidelines.md first and follow it.
+
+The game is now hosted at https://wrongfoot.vercel.app/. Add link preview tags to the <head> of index.html, and change nothing else in the project.
+
+- <link rel="canonical" href="https://wrongfoot.vercel.app/">
+- og:type website, og:site_name Wrongfoot, og:title "Wrongfoot: pick a gate, don't be predictable", og:url https://wrongfoot.vercel.app/
+- og:description "40 passes, 60 seconds, one guard who is learning you. At the end it shows the exact habit that gave you away."
+- og:image https://wrongfoot.vercel.app/og.png with og:image:width 1200, og:image:height 627 and og:image:alt "Three coloured gates, a smug ink guard in front of the middle one, and the name Wrongfoot"
+- twitter:card summary_large_image
+- If there is no meta description yet, add one with the same text as og:description. If there is one, keep it.
+
+The picture og.png is already in the project root. Then raise the cache name in sw.js from wrongfoot-v7 to wrongfoot-v8, because index.html changed. Do not add og.png to the offline list. The page must still work by double-click with no network.
+```
+
+- Took 45 s, exit code 0
+- Session: `session-261223-042037-a3mw`
+
+Files after the run:
+
+```text
+ M index.html
+ M sw.js
+```
+
+Before this run: the game was hosted and one full run was played on the live address with no errors. `og.png` is a screenshot of the hosted attract screen.
+
+Outcome: worked first time. The diff holds the tags and the cache name, nothing else.
