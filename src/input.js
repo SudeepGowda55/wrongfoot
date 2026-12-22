@@ -122,6 +122,7 @@
       if (currentScreen() === 'end' && endActivity()) blockEvent(event);
     }, true);
     document.addEventListener('pointerup', event => {
+      WF.sound.unlock();
       activePointers.delete(event.pointerId);
       const wasHeldAtEnd = pointersHeldAtEnd.delete(event.pointerId);
       if (currentScreen() === 'end' && endActivity()) {
@@ -134,11 +135,13 @@
         }, 500);
       }
     }, true);
+    document.addEventListener('touchend', () => WF.sound.unlock(), { capture: true, passive: true });
     document.addEventListener('pointercancel', event => {
       activePointers.delete(event.pointerId);
       if (pointersHeldAtEnd.delete(event.pointerId) && currentScreen() === 'end') endActivity();
     }, true);
     document.addEventListener('click', event => {
+      WF.sound.unlock();
       if (currentScreen() !== 'end') return;
       if (ignoreOpeningClick) {
         ignoreOpeningClick = false;

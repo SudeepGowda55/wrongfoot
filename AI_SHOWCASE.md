@@ -28,8 +28,9 @@ Two files kept this steady. [`.junie/guidelines.md`](.junie/guidelines.md) holds
 | 7b. Nine faults on the end screen | 582 s | Seven fixed, two not |
 | 8. Sound and mute, plus the two leftovers | 367 s | Worked, far too quiet |
 | 9. Upright kiosks and sound levels | 485 s | Worked |
+| 10. Two last touches | 76 s | Worked |
 
-That is about 80 minutes of Junie's time in 11 runs.
+That is about 85 minutes of Junie's time in 12 runs.
 
 ## Key challenges
 
@@ -41,7 +42,7 @@ That is about 80 minutes of Junie's time in 11 runs.
 
 **Looks need concrete words.** "Make it look good" was never used. What worked was naming the fault and the measure: "the guard is about 55% of the doorway height, make it 78%", "the light must be a trapezoid that starts as wide as the doorway". Run 6 had eleven points like that and all eleven came back right.
 
-**Faults that only show when you play.** Junie said itself that it had not looked at the pages in a browser. Playing them found players typing initials by accident when they kept tapping after the last pass, dimmed tiles that never dimmed because an animation held them at full strength, sounds at 1% of full level, and an end screen that fell apart on upright kiosk screens. That last size was missing from the task's own list. Each one went back with its cause, and each was fixed in the next run.
+**Faults that only show when you play.** Junie said itself that it had not looked at the pages in a browser. Playing and measuring them found dimmed tiles that never dimmed because an animation held them at full strength, sounds that peaked between 0.5% and 12% of full level, and an end screen that fell apart on upright kiosk screens. That last size was missing from the task's own list. Each one went back with what was seen, and the next run fixed it. One more was caught by reading the input code before it happened: A, S and D are both gate keys and letters, so a player still tapping after the last pass would have typed initials by accident.
 
 ## What Junie did not do
 

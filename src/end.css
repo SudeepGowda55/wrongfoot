@@ -74,6 +74,8 @@
 }
 
 .finish-finding.no-habit {
+  align-content: center;
+  gap: clamp(4px, 1vh, 12px);
   background: var(--emerald-light);
 }
 
@@ -149,6 +151,10 @@
 
 .no-habit .guard-eyes-closed {
   display: block;
+}
+
+.no-habit .habit-example {
+  display: none;
 }
 
 .habit-example {

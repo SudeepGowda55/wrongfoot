@@ -364,7 +364,7 @@ Files after the run:
  5 files changed, 631 insertions(+), 204 deletions(-)
 ```
 
-Outcome: worked. The structure is right and nothing scrolls on five sizes. Mashing keys or tapping on for 6 passes after the end no longer skips the screen or types initials. To send back: the pointed gate icon lost its outline and lilac on lilac is weak, the finding panel is mostly empty on wide screens, one board row stretches over the whole panel, the peeking guard is white instead of ink, narrow letter keys, passes outside the habit aren't dimmed.
+Outcome: worked. The structure is right and nothing scrolls on five sizes. Mashing keys or tapping on for 6 passes after the end does not skip the screen or type initials (this was foreseen from the code and asked for in the task, not seen happening before). To send back: the pointed gate icon lost its outline and lilac on lilac is weak, the finding panel is mostly empty on wide screens, one board row stretches over the whole panel, the peeking guard is white instead of ink, narrow letter keys, passes outside the habit aren't dimmed.
 
 ## slice-7b-end-polish
 
@@ -495,3 +495,33 @@ Files after the run:
 ```
 
 Outcome: worked. Seven sizes checked, upright kiosk and tablet included. Peaks measured again: through 0.33, caught 0.38, tick 0.12, end 0.33, stamp 0.18, key 0.23, three pairs on top of each other 0.88. That is below the single levels asked for, but close to the limit when stacked, so it was accepted. Not listened to on real booth speakers.
+
+## slice-10-last-touches
+
+- Started 23 Dec 03:33 IST
+
+```text
+Read .junie/guidelines.md first and follow it. Two last small things.
+
+1) Sound on touch devices. src/input.js calls WF.sound.unlock() only on pointerdown and keydown. Some browsers, Safari above all, do not count a touch pointerdown as the gesture that allows audio. Also call it on pointerup, touchend and click (capture, passive where possible), at document level. It must stay cheap: once the AudioContext is running, unlock() does nothing.
+2) The "Nothing gave you away" panel has a large hole between the heading and the sentence, because the empty icon row keeps its height. When there is no habit, hide that row and set heading and sentence as one centred block, in wide and upright layouts.
+
+Raise the cache name in sw.js to wrongfoot-v5. Change nothing else. Run node --check on the js files you touched and list what changed.
+```
+
+- Took 76 s, exit code 0
+- Session: `session-261223-033342-1e9y`
+
+Files after the run:
+
+```text
+ M src/end.css
+ M src/input.js
+ M sw.js
+ src/end.css  | 6 ++++++
+ src/input.js | 3 +++
+ sw.js        | 2 +-
+ 3 files changed, 10 insertions(+), 1 deletion(-)
+```
+
+Outcome: worked. The no-habit panel is closed up. The extra unlock events are in place; whether Safari on a real touch device plays the first sound was not tested, only headless Chromium was available.
