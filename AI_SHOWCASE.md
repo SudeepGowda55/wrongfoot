@@ -1,0 +1,50 @@
+# How Junie built Wrongfoot
+
+Junie, the JetBrains coding agent, wrote all of the game code. It ran as Junie CLI 26.12.2 on the free tier, from the project folder, one written task at a time. No game source file was edited by hand.
+
+Every prompt, session id, run time and outcome is in [`.junie/log.md`](.junie/log.md), in order. This page is the short version.
+
+## The way of working
+
+1. Write one task for one slice of the game. Say what must be true at the end and what must not change.
+2. Run Junie once.
+3. Play the result in a browser at five to seven screen sizes, read the screenshots, measure what can be measured.
+4. Write down the outcome, faults included. Commit. Put the faults into the next task.
+
+Two files kept this steady. [`.junie/guidelines.md`](.junie/guidelines.md) holds the rules that never change (no framework, no network, works by double-click, readable files), and every task starts with "read it first". The log keeps the story straight.
+
+## The runs
+
+| Run | Time | What came back |
+|---|---|---|
+| 1. One full run, guard picks at random | 190 s | Playable first time |
+| 2. The learning guard, its prior, and the measuring tool | 446 s | Right first time |
+| 3. "What gave you away" | 376 s | Work done, then Junie crashed while writing its summary |
+| 4. Booth flow: board, attract demo, offline | 672 s | Worked, looked rough |
+| 5. New stage | about 7 min | Cut off from outside half way; the page was broken |
+| 5b. Finish the stage | 392 s | Finished from what was on disk |
+| 6. Eleven faults on the stage | 561 s | All eleven fixed |
+| 7. End screen redrawn | 448 s | Right structure, details off |
+| 7b. Nine faults on the end screen | 582 s | Seven fixed, two not |
+| 8. Sound and mute, plus the two leftovers | 367 s | Worked, far too quiet |
+| 9. Upright kiosks and sound levels | 485 s | Worked |
+
+That is about 75 minutes of Junie's time in 11 runs.
+
+## Key challenges
+
+**A guard that is fair and still good.** The task fixed the order of events: the pick is locked before the player acts, and the page gets no way to read it. Junie put the lock inside the run object, so the rule is kept by structure and not by care. It also wrote a measuring tool that loads the shipped files, not a copy. That tool gave the numbers in the README, including the awkward one: on real people the starting idea does most of the work, and learning live adds half a point.
+
+**Telling people the truth about their habit.** The first task said to name a habit only when at most 1 in 20 random players would get one. Junie measured the levels, and the numbers showed that the rule in the task was bad: at the level it led to, only 22% of real people would hear anything, and the text for everyone else ("it was guessing") would often be false. The rule was changed to three honest levels. The mistake was in the prompt, not in the code.
+
+**Picking up a broken page.** Run 5 was stopped half way, with new HTML and CSS on disk and the old JavaScript still driving them. The next task did not repeat the brief. It listed what existed, called it the contract, and named each missing piece. Junie finished it in one run.
+
+**Looks need concrete words.** "Make it look good" was never used. What worked was naming the fault and the measure: "the guard is about 55% of the doorway height, make it 78%", "the light must be a trapezoid that starts as wide as the doorway". Run 6 had eleven points like that and all eleven came back right.
+
+**Faults that only show when you play.** Junie said itself that it had not looked at the pages in a browser. Playing them found players typing initials by accident when they kept tapping after the last pass, dimmed tiles that never dimmed because an animation held them at full strength, sounds at 1% of full level, and an end screen that fell apart on upright kiosk screens. That last size was missing from the task's own list. Each one went back with its cause, and each was fixed in the next run.
+
+## What Junie did not do
+
+- The move data (`data/`) comes from a published study, and `tools/prep-human-data.py`, which cuts it down, was written outside Junie.
+- The two fonts are open fonts by other people.
+- The task texts, the guidelines, the log, the licence, the README and this page were not written by Junie.
