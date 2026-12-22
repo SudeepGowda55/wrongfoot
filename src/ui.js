@@ -7,6 +7,11 @@
   const playHud = document.getElementById('play-hud');
   const finishScreen = document.getElementById('finish-screen');
   const ribbon = document.getElementById('ribbon');
+  const finishRibbon = document.getElementById('finish-ribbon');
+  const finishHeading = document.getElementById('finish-heading');
+  const habitExample = document.getElementById('habit-example');
+  const habitSentence = document.getElementById('habit-sentence');
+  const habitCaught = document.getElementById('habit-caught');
   const timerValue = document.getElementById('timer-value');
   const timerBar = document.getElementById('timer-bar');
   const throughCount = document.getElementById('through-count');
@@ -14,18 +19,27 @@
   const nextPlayer = document.getElementById('next-player');
   const passes = 40;
   const seconds = 60;
-  const tiles = [];
+  const gateNames = ['left', 'middle', 'right'];
+
+  function makeRibbonTiles(container) {
+    return Array.from({ length: passes }, () => {
+      const tile = document.createElement('span');
+      tile.className = 'ribbon-tile';
+      const icon = document.createElement('span');
+      icon.className = 'ribbon-gate-icon';
+      icon.hidden = true;
+      tile.append(icon);
+      container.append(tile);
+      return tile;
+    });
+  }
+
+  const tiles = makeRibbonTiles(ribbon);
+  const finishTiles = makeRibbonTiles(finishRibbon);
 
   let run = null;
   let screen = 'attract';
   let inputLocked = false;
-
-  for (let index = 0; index < passes; index += 1) {
-    const tile = document.createElement('span');
-    tile.className = 'ribbon-tile';
-    tiles.push(tile);
-    ribbon.append(tile);
-  }
 
   function showScreen(name) {
     screen = name;
@@ -43,6 +57,7 @@
 
     tiles.forEach((tile, index) => {
       tile.className = 'ribbon-tile';
+      tile.firstElementChild.hidden = true;
       if (index >= state.moves.length) return;
       if (state.moves[index] === state.picks[index]) {
         tile.classList.add('is-caught');
@@ -52,10 +67,80 @@
     });
   }
 
+  function exampleSequence(habit) {
+    if (habit.gates.length > 0) return habit.gates;
+    if (habit.kind === 'switch') return [0, 1];
+    if (habit.kind === 'sweep') return [0, 1, 2, 0];
+    return [0, 1, 0];
+  }
+
+  function showHabit(habit) {
+    habitExample.replaceChildren();
+    if (!habit) {
+      finishHeading.textContent = 'Nothing gave you away';
+      habitSentence.textContent = 'The guard found no habit. It was guessing.';
+      habitCaught.textContent = '';
+      habitCaught.hidden = true;
+      return;
+    }
+
+    finishHeading.textContent = 'What gave you away';
+    const sequence = exampleSequence(habit);
+    sequence.forEach((gate, index) => {
+      if (index > 0) {
+        const arrow = document.createElement('span');
+        arrow.className = 'habit-arrow';
+        arrow.textContent = '→';
+        habitExample.append(arrow);
+      }
+      const icon = document.createElement('span');
+      icon.className = `gate-icon gate-icon--${gate}`;
+      habitExample.append(icon);
+    });
+
+    if (habit.kind === 'gate') {
+      habitSentence.textContent = `You went ${gateNames[habit.gates[0]]} ${habit.k} of ${habit.n} times.`;
+    } else if (habit.kind === 'switch') {
+      habitSentence.textContent = `You changed gate ${habit.k} of ${habit.n} times.`;
+    } else if (habit.kind === 'sweep') {
+      habitSentence.textContent = `You kept moving the same way ${habit.k} of ${habit.n} times.`;
+    } else if (habit.kind === 'return') {
+      habitSentence.textContent = `You went straight back ${habit.k} of ${habit.n} times.`;
+    } else if (habit.kind === 'after1') {
+      habitSentence.textContent = `After ${gateNames[habit.gates[0]]}, you went ${gateNames[habit.gates[1]]} ${habit.k} of ${habit.n} times.`;
+    } else {
+      habitSentence.textContent = `After ${gateNames[habit.gates[0]]} then ${gateNames[habit.gates[1]]}, you went ${gateNames[habit.gates[2]]} ${habit.k} of ${habit.n} times.`;
+    }
+    habitCaught.textContent = `The guard caught you on it ${habit.caught} times.`;
+    habitCaught.hidden = false;
+  }
+
+  function renderFinish() {
+    const state = run.state;
+    const habit = WF.findHabit(state.moves, state.picks);
+    showHabit(habit);
+    const positions = new Set(habit ? habit.positions : []);
+
+    finishTiles.forEach((tile, index) => {
+      const icon = tile.firstElementChild;
+      tile.className = 'ribbon-tile end-ribbon-tile';
+      icon.hidden = index >= state.moves.length;
+      if (index >= state.moves.length) return;
+
+      const gate = state.moves[index];
+      icon.className = `ribbon-gate gate-icon gate-icon--${gate}`;
+      if (state.moves[index] === state.picks[index]) tile.classList.add('is-caught');
+      if (habit) {
+        tile.classList.add(positions.has(index) ? 'is-habit' : 'is-dimmed');
+      }
+    });
+  }
+
   function showEnd() {
     if (screen !== 'play') return;
     inputLocked = true;
     finalCount.textContent = run.state.through;
+    renderFinish();
     showScreen('end');
     guard.style.left = '50%';
     guard.classList.remove('is-darting', 'is-catching');
@@ -134,6 +219,7 @@
     gates.forEach((gate) => gate.classList.remove('is-open', 'is-caught'));
     tiles.forEach((tile) => {
       tile.className = 'ribbon-tile';
+      tile.firstElementChild.hidden = true;
     });
     throughCount.textContent = '0';
     timerValue.textContent = seconds;

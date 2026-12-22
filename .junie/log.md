@@ -84,3 +84,51 @@ Files after the run:
 
 Outcome: worked first time. I read guard.js, learn-prior.mjs and measure.mjs line by line against the task and found no errors; the numbers are close to an independent rough simulation made before the build. Honest reading of the table: on the held-out people the prior alone (45.0%) does almost as well as prior plus live habits (45.5%); the live habits are what catch a player with a personal pattern.
 
+## slice-3-what-gave-you-away
+
+- Started 23 Dec 00:09 IST, took 376 s, exit code 1
+- Session: `session-261223-000953-1e7m`
+
+```text
+Read .junie/guidelines.md first and follow it. Next piece: the end screen must show the exact habit that gave the player away, from this run's own moves only (never from the prior).
+
+1) src/habit.js: WF.findHabit(moves, picks) returns null or the strongest habit. Pure function, no DOM. A habit is a rule "in this situation the player did this". Go through every candidate and count, over the whole run, n = how often the situation came up, k = how often the player did the thing, positions = the pass indexes of those k, caught = how many of those k positions had picks[i] === moves[i]. Candidates:
+ - "gate": went to gate X (situation: every pass, chance 1/3)
+ - "switch": picked a different gate from the one just used (situation: every pass after the first, chance 2/3)
+ - "sweep": kept moving in the same direction, i.e. the step (new - old) mod 3 is non-zero and the same as the previous step (situation: the previous step was non-zero, chance 1/3)
+ - "return": went straight back to the gate used before the last one (situation: the last two gates differ, chance 1/3)
+ - "after1": after gate X went to gate Y (chance 1/3), every X, Y
+ - "after2": after gates X then Y went to gate Z (chance 1/3), every X, Y, Z
+ Strength: z = (k - n*chance) / sqrt(n*chance*(1-chance)). Ignore candidates with n < 4 or caught < 2. Take the highest z; on a tie the earlier kind in the list above wins. If the best z is below WF.HABIT_MIN_STRENGTH return null: that run has no habit worth naming.
+ Return { kind, gates, n, k, caught, positions, strength } where gates is the list needed to draw it (e.g. [X, Y, Z]; [] for switch, sweep, return).
+
+2) Extend tools/measure.mjs with a second table: for minimum strengths 2.0, 2.5, 3.0, 3.5 and 4.0, the share of truly random players and of held-out real people who would be told they have a habit (use full guard, same seeds). Then set WF.HABIT_MIN_STRENGTH in habit.js to the lowest of these where at most 5% of random players are told so, with a comment giving the reason and the measured share. Also check that the scripted players are told the right thing: always same gate -> gate, sweep -> sweep, back-and-forth -> return, "after left goes middle 80%" -> after1 [0, 1] in most runs, "never repeats" -> switch in most runs. Print those as a third table with the share of runs naming the expected habit.
+
+3) End screen in index.html, src/ui.js, src/style.css. Replace the small floating card with a full end screen over the lanes: a solid very light panel (#f6f2ff) filling most of the screen, ink text. In reading order:
+ - the score, very large, "of 40", and beside it in small text "Pure chance gets about 27."
+ - heading "What gave you away", then the habit as one big line that can be read without words: gate icons (small shapes: round arch, pointed roof, flat top, in the lane colour with an ink outline) joined by arrows, for example [left] [right] arrow [middle], and under it a plain sentence: gate "You went left 21 of 40 times." / switch "You changed gate 34 of 39 times." / sweep "You kept moving the same way 12 of 15 times." / return "You went straight back 14 of 18 times." / after1 "After left, you went middle 9 of 11 times." / after2 "After left then right, you went middle 5 of 5 times." followed by "The guard caught you on it 7 times." For switch, sweep and return draw a fitting small example with the icons.
+ - when there is no habit: heading "Nothing gave you away", sentence "The guard found no habit. It was guessing."
+ - all 40 passes as a ribbon in rows (20 per row on wide screens, 10 on phones), big enough to see: chosen gate as its icon shape and colour, caught ones marked with the guard's two eyes, and the passes in habit.positions lifted and outlined while the others are dimmed.
+ - the "Next player" button, large, always visible without scrolling at 390x844, 360x640, 1280x800, 1920x1080 and 844x390 (phone on its side).
+ The small ribbon at the bottom of the play screen should sit on a solid ink bar so the tiles can be seen on all three lanes, with a bit more height.
+
+Run node --check on all files and tools/measure.mjs, and report the tables exactly as printed.
+```
+
+Files after the run:
+
+```text
+ M index.html
+ M src/style.css
+ M src/ui.js
+ M tools/measure.mjs
+?? src/habit.js
+ index.html        |  13 ++-
+ src/style.css     | 258 ++++++++++++++++++++++++++++++++++++++++++++++++------
+ src/ui.js         | 102 +++++++++++++++++++--
+ tools/measure.mjs |  68 ++++++++++++--
+ 4 files changed, 399 insertions(+), 42 deletions(-)
+```
+
+Outcome: the run ended with exit code 1. Junie finished the edits and its own checks, then stopped with "Failed to build 'issue.md.junie_standalone'" while writing its summary. I checked the files instead: habits are counted correctly, the scripted players are told the right habit (tables above come from running tools/measure.mjs again), and it plays on four screen sizes. Two things to send back: (1) my 5% rule was too strict, because at strength 3.5 only 22% of real people would be told anything, and "It was guessing" would be untrue for most of the others; (2) the end screen leaves a big empty gap and its ribbon rows overlap on phones.
+

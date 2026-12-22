@@ -58,7 +58,17 @@
     </svg>
 
     <section class="finish-screen" id="finish-screen" aria-label="Run result" hidden>
-      <div class="finish-score" aria-live="polite"><strong id="final-count">0</strong><span>of 40</span></div>
+      <div class="finish-score" aria-live="polite">
+        <div class="finish-tally"><strong id="final-count">0</strong><span>of 40</span></div>
+        <p>Pure chance gets about 27.</p>
+      </div>
+      <section class="finish-finding" aria-live="polite">
+        <h1 id="finish-heading">What gave you away</h1>
+        <div class="habit-example" id="habit-example" aria-hidden="true"></div>
+        <p id="habit-sentence"></p>
+        <p class="habit-caught" id="habit-caught"></p>
+      </section>
+      <div class="finish-ribbon" id="finish-ribbon" aria-label="All 40 passes"></div>
       <button class="next-player" id="next-player" type="button">Next player</button>
     </section>
 
@@ -68,6 +78,7 @@
   <script src="src/prior.js"></script>
   <script src="src/guard.js"></script>
   <script src="src/game.js"></script>
+  <script src="src/habit.js"></script>
   <script src="src/ui.js"></script>
 </body>
 </html>
