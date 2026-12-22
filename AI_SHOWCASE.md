@@ -8,7 +8,7 @@ Every prompt, session id, run time and outcome is in [`.junie/log.md`](.junie/lo
 
 1. Write one task for one slice of the game. Say what must be true at the end and what must not change.
 2. Run Junie once.
-3. Play the result in a browser at five to seven screen sizes, read the screenshots, measure what can be measured.
+3. Check the result: play it in a headless browser, read the screenshots, measure what can be measured. The first runs were played at two to four screen sizes and run 2 was checked by its code and numbers only. From the new stage on it was mostly five to seven sizes. The log says what was checked each time.
 4. Write down the outcome, faults included. Commit. Put the faults into the next task.
 
 Two files kept this steady. [`.junie/guidelines.md`](.junie/guidelines.md) holds the rules that never change (no framework, no network, works by double-click, readable files), and every task starts with "read it first". The log keeps the story straight.
@@ -29,12 +29,16 @@ Two files kept this steady. [`.junie/guidelines.md`](.junie/guidelines.md) holds
 | 8. Sound and mute, plus the two leftovers | 367 s | Worked, far too quiet |
 | 9. Upright kiosks and sound levels | 485 s | Worked |
 | 10. Two last touches | 76 s | Worked |
+| 11. A longer memory for the guard | 127 s | Right first time |
+| 12. A true picture of the habit, light inside the arch | 86 s | Right first time |
 
-That is about 85 minutes of Junie's time in 12 runs.
+That is about 87 minutes of Junie's time in 14 runs.
 
 ## Key challenges
 
-**A guard that is fair and still good.** The task fixed the order of events: the pick is locked before the player acts, and the page gets no way to read it. Junie put the lock inside the run object, so the rule is kept by structure and not by care. It also wrote a measuring tool that loads the shipped files, not a copy. That tool gave the numbers in the README, including the awkward one: on real people the starting idea does most of the work, and learning live adds half a point.
+**A guard that is fair and still good.** The task fixed the order of events: the pick is locked before the player acts, and the page gets no way to read it. Junie put the lock inside the run object, so the rule is kept by structure and not by care. It also wrote a measuring tool that loads the shipped files, not a copy. That tool gave the numbers in the README, including the awkward one: on real people the starting idea does most of the work, and learning live adds next to nothing on that data (45.0% without it, 45.2% with it). It is what catches players with a strong pattern of their own.
+
+**The most predictable player could win.** A review after run 10 tried every short loop against the guard. Repeating left, left, middle, middle, left, middle, left got 34 of 40 every time, because the guard looked back two gates only and the loop was built out of exactly what it could not see. That broke the one promise of the game. Run 11 let it look back up to four gates, with one counting function instead of near-copies. The same loop now scores 9, and none of the 265,719 loops up to 11 gates long beats pure chance. Random players still get about 27.
 
 **Telling people the truth about their habit.** The first task said to name a habit only when at most 1 in 20 random players would get one. Junie measured the levels, and the numbers showed that the rule in the task was bad: at the level it led to, only 22% of real people would hear anything, and the text for everyone else ("it was guessing") would often be false. The rule was changed to three honest levels. The mistake was in the prompt, not in the code.
 
@@ -42,7 +46,7 @@ That is about 85 minutes of Junie's time in 12 runs.
 
 **Looks need concrete words.** "Make it look good" was never used. What worked was naming the fault and the measure: "the guard is about 55% of the doorway height, make it 78%", "the light must be a trapezoid that starts as wide as the doorway". Run 6 had eleven points like that and all eleven came back right.
 
-**Faults that only show when you play.** Junie said itself that it had not looked at the pages in a browser. Playing and measuring them found dimmed tiles that never dimmed because an animation held them at full strength, sounds that peaked between 0.5% and 12% of full level, and an end screen that fell apart on upright kiosk screens. That last size was missing from the task's own list. Each one went back with what was seen, and the next run fixed it. One more was caught by reading the input code before it happened: A, S and D are both gate keys and letters, so a player still tapping after the last pass would have typed initials by accident.
+**Faults that only show when you play.** Junie said itself that it had not looked at the pages in a browser. Playing and measuring them found dimmed tiles that never dimmed because an animation held them at full strength, sounds that peaked between 0.5% and 12% of full level, and an end screen that fell apart on upright kiosk screens. That last size was missing from the task's own list. The same goes for the picture on the end screen: it showed the middle gate to a player who had only used left and right, under a sentence that was correct. Each one went back with what was seen, and a later run fixed it. One more was caught by reading the input code before it happened: A, S and D are both gate keys and letters, so a player still tapping after the last pass would have typed initials by accident.
 
 ## What Junie did not do
 
