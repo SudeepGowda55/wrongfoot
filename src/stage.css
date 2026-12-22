@@ -114,6 +114,11 @@
   transition: opacity 120ms ease-out;
 }
 
+.portal--arch .door-light {
+  inset: var(--outline);
+  border-radius: 50% 50% 0 0 / 27% 27% 0 0;
+}
+
 .gate.is-open .door-light {
   opacity: 1;
 }

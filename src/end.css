@@ -165,16 +165,6 @@
   gap: clamp(4px, 0.55vw, 10px);
 }
 
-.habit-example.is-long .gate-icon {
-  width: clamp(34px, 14.2vh, 154px);
-  height: 17vh;
-}
-
-.habit-example.is-long .habit-arrow {
-  width: clamp(24px, 7.5vh, 81px);
-  height: 17vh;
-}
-
 .gate-icon {
   display: block;
   width: clamp(42px, 20vh, 216px);
@@ -618,20 +608,6 @@
     gap: clamp(6px, 2vw, 12px);
   }
 
-  .habit-example.is-long {
-    gap: clamp(4px, 1.5vw, 7px);
-  }
-
-  .habit-example.is-long .gate-icon {
-    width: clamp(28px, 5.6vh, 42px);
-    height: clamp(34px, 6.7vh, 54px);
-  }
-
-  .habit-example.is-long .habit-arrow {
-    width: clamp(16px, 3.8vh, 24px);
-    height: clamp(22px, 5vh, 32px);
-  }
-
   .habit-example .gate-icon {
     width: clamp(32px, 6.7vh, 56px);
     height: clamp(38px, 8vh, 68px);
@@ -800,20 +776,6 @@
   .habit-example {
     min-height: clamp(38px, 8vh, 10rem);
     gap: clamp(6px, 2vw, 24px);
-  }
-
-  .habit-example.is-long {
-    gap: clamp(4px, 1.5vw, 14px);
-  }
-
-  .habit-example.is-long .gate-icon {
-    width: clamp(28px, 5.6vh, 5rem);
-    height: clamp(34px, 6.7vh, 6rem);
-  }
-
-  .habit-example.is-long .habit-arrow {
-    width: clamp(16px, 3.8vh, 3rem);
-    height: clamp(22px, 5vh, 4rem);
   }
 
   .habit-example .gate-icon {

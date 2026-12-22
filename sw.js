@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wrongfoot-v6';
+const CACHE_NAME = 'wrongfoot-v7';
 const FILES = [
   './',
   './index.html',

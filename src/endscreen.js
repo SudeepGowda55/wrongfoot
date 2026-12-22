@@ -86,11 +86,12 @@
     });
   }
 
-  function exampleSequence(habit) {
+  function exampleSequence(habit, moves) {
     if (habit.gates.length > 0) return habit.gates;
-    if (habit.kind === 'switch') return [0, 1];
-    if (habit.kind === 'sweep') return [0, 1, 2, 0];
-    return [0, 1, 0];
+    const position = habit.positions[0];
+    if (habit.kind === 'switch') return moves.slice(position - 1, position + 1);
+    if (habit.kind === 'sweep' || habit.kind === 'return') return moves.slice(position - 2, position + 1);
+    return [];
   }
 
   function caughtText(count) {
@@ -102,7 +103,6 @@
   function renderHabit(habit, state) {
     clearStampTimers();
     habitExample.replaceChildren();
-    habitExample.classList.remove('is-long');
     habitCaught.hidden = true;
     habitCaution.hidden = true;
     finishFinding.classList.toggle('no-habit', !habit);
@@ -113,8 +113,7 @@
     }
 
     finishHeading.textContent = habit.clear ? 'What gave you away' : 'Your closest thing to a habit';
-    const sequence = exampleSequence(habit);
-    habitExample.classList.toggle('is-long', sequence.length > 3);
+    const sequence = exampleSequence(habit, state.moves);
     sequence.forEach((gate, index) => {
       if (index > 0) {
         const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

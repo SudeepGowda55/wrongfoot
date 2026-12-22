@@ -558,3 +558,38 @@ Files after the run:
 Before this run: a review reported that some memorised loops beat the guard. I repeated the test on the committed files: 64 of the 9,840 loops up to 8 moves long got 27 or more through, the best about 34 of 40 (never under 33). In the browser, 0011010 scored 34. I tried memories of 3, 4 and 5 moves on a throwaway copy first; 3 still left one loop at 27, 5 gained little over 4, so the task asks for 4.
 
 Outcome: worked first time. Measured again on Junie's file: the best loop up to 8 moves long averages 16.5 and the best up to 11 long about 23, both under pure chance (26.6). In the browser the same loop now scores 9 at 1280x800, and its mirror versions 9 by keyboard and 9 at 1080x1920 after an offline reload. Random 26.6 as before, held-out people 21.9 (was 21.8). The awkward part: on real people, live habits now add only 0.2 points to the prior (45.2% against 45.0%), less than the half point before.
+
+## slice-12-true-picture
+
+- Started 23 Dec 04:03 IST
+
+```text
+Read .junie/guidelines.md first and follow it. Playing the game found two things that are drawn wrong. Fix exactly these.
+
+1) The picture on the end screen can show gates the player never used. I played left, right, left, right for 40 passes. The sentence was right ("You went straight back 38 of 38 times"), but the picture above it showed left, middle, left. In the same way a player who sweeps right, middle, left is shown left, middle, right, left. The cause is exampleSequence() in src/endscreen.js: for the kinds 'return', 'sweep' and 'switch' it returns fixed gates. Take the picture from the run instead. For the first index p in habit.positions show the player's real moves: p-2, p-1, p for 'return' and for 'sweep', and p-1, p for 'switch'. The kinds that already name their gates (gate, after1, after2) stay as they are. No picture is longer than three gates after this, so remove the is-long class from the JavaScript and its rules from src/end.css, in every media query where they appear.
+
+2) When the left door opens, the light behind it (.door-light in src/stage.css) is a square, and its two upper corners stick out past the round arch onto the orange wall. The light must stay inside the arch, with the ink frame visible all the way around it, on wide and upright screens and with reduced motion on. The pointed and the flat door look right and must not change. The open door leaf must keep swinging out as it does now, so do not clip the whole portal.
+
+Raise the cache name in sw.js to wrongfoot-v7. Change nothing else. Run node --check on the js files you touched and list what changed.
+```
+
+- Took 86 s, exit code 0
+- Session: `session-261223-040324-11ci`
+
+Files after the run:
+
+```text
+ M src/end.css
+ M src/endscreen.js
+ M src/stage.css
+ M sw.js
+ src/end.css      | 38 --------------------------------------
+ src/endscreen.js | 13 ++++++-------
+ src/stage.css    |  5 +++++
+ sw.js            |  2 +-
+ 4 files changed, 12 insertions(+), 46 deletions(-)
+```
+
+Before this run: both faults were seen in the browser on the committed files. Playing 02 at 1080x1920 showed the picture left, middle, left; playing 210 at 1280x800 showed left, middle, right, left. The white corners stood out past the arch on an open left door.
+
+Outcome: worked first time. Nine full runs headless at seven sizes (1920x1080, 1280x800, 1080x1920, 768x1024, 844x390, 390x844, 360x640), by touch and by keyboard, one after an offline reload, two with reduced motion: in every run the picture shows gates the player really used, in the right order, for going back, sweeping, switching and the named habits. The light stays inside the arch, checked in screenshots at 1280x800, 1080x1920 and 768x1024 (reduced motion). Nothing scrolls, no outside requests, "Next player" works with one tap.
