@@ -1,6 +1,6 @@
 (function (WF) {
-  // Strength 3.5 is the first tested cutoff below 5% random callouts (0.85%).
-  WF.HABIT_MIN_STRENGTH = 3.5;
+  // Strength 3 is about 1 in 20 random players; weaker candidates stay clearly tentative.
+  WF.HABIT_MIN_STRENGTH = 3;
 
   function step(from, to) {
     return (to - from + 3) % 3;
@@ -18,7 +18,7 @@
       const positions = situations.filter(did);
       const k = positions.length;
       const caught = positions.filter(index => picks[index] === moves[index]).length;
-      if (caught < 2) return;
+      if (caught < 1) return;
 
       const strength = (k - n * chance) / Math.sqrt(n * chance * (1 - chance));
       if (!best || strength > best.strength) {
@@ -64,6 +64,7 @@
       }
     }
 
-    return best && best.strength >= WF.HABIT_MIN_STRENGTH ? best : null;
+    if (!best || best.strength < 1.5) return null;
+    return { ...best, clear: best.strength >= WF.HABIT_MIN_STRENGTH };
   };
 })(globalThis.WF || (globalThis.WF = {}));

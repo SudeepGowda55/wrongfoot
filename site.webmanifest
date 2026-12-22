@@ -1,0 +1,16 @@
+{
+  "name": "Wrongfoot",
+  "short_name": "Wrongfoot",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#16122b",
+  "theme_color": "#16122b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

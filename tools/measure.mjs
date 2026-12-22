@@ -8,6 +8,7 @@ const PASSES = 40;
 const TIE_SEEDS = 20;
 const data = JSON.parse(await readFile(new URL('../data/human-moves.json', import.meta.url), 'utf8'));
 const WF = globalThis.WF;
+const habitThreshold = WF.HABIT_MIN_STRENGTH;
 
 function seededRandom(seed) {
   let state = seed >>> 0;
@@ -163,10 +164,13 @@ for (const result of results) {
   ].join(' | '));
 }
 
-const thresholds = [2, 2.5, 3, 3.5, 4];
+const thresholds = [1.5, 2, 2.5, 3, 3.5];
 function shareWithHabit(records, threshold) {
   WF.HABIT_MIN_STRENGTH = threshold;
-  const named = records.filter(record => WF.findHabit(record.moves, record.picks)).length;
+  const named = records.filter(record => {
+    const habit = WF.findHabit(record.moves, record.picks);
+    return habit && habit.clear;
+  }).length;
   return named / records.length * 100;
 }
 
@@ -181,7 +185,7 @@ for (const result of thresholdShares) {
   console.log(`${result.threshold.toFixed(1)} | ${result.random.toFixed(2)} | ${result.heldOut.toFixed(2)}`);
 }
 
-const selectedThreshold = thresholdShares.find(result => result.random <= 5)?.threshold ?? thresholds.at(-1);
+const selectedThreshold = habitThreshold;
 WF.HABIT_MIN_STRENGTH = selectedThreshold;
 console.log('\nScripted player | Expected habit | Runs naming expected habit %');
 console.log('----------------+----------------+------------------------------');
@@ -189,7 +193,7 @@ for (const player of scriptedPlayers.filter(candidate => candidate.expected)) {
   const records = scriptedDetectionRecords.get(player.name);
   const named = records.filter(record => {
     const habit = WF.findHabit(record.moves, record.picks);
-    return habit && habit.kind === player.expected.kind
+    return habit && habit.clear && habit.kind === player.expected.kind
       && (!player.expected.gates || habit.gates.join(',') === player.expected.gates.join(','));
   }).length;
   const expected = player.expected.gates

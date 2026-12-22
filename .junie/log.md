@@ -132,3 +132,53 @@ Files after the run:
 
 Outcome: the run ended with exit code 1. Junie finished the edits and its own checks, then stopped with "Failed to build 'issue.md.junie_standalone'" while writing its summary. I checked the files instead: habits are counted correctly, the scripted players are told the right habit (tables above come from running tools/measure.mjs again), and it plays on four screen sizes. Two things to send back: (1) my 5% rule was too strict, because at strength 3.5 only 22% of real people would be told anything, and "It was guessing" would be untrue for most of the others; (2) the end screen leaves a big empty gap and its ribbon rows overlap on phones.
 
+## slice-4-booth-flow
+
+- Started 23 Dec 00:22 IST, took 672 s, exit code 0
+- Session: `session-261223-002301-lg14`
+
+```text
+Read .junie/guidelines.md first and follow it. Next piece: everything a booth needs between players.
+
+1) Honest habit levels. In src/habit.js set HABIT_MIN_STRENGTH to 3 (about 1 random player in 20 passes it; say so in the comment) and stop returning null for weaker ones: return the best candidate with a field clear = strength >= HABIT_MIN_STRENGTH. Return null only when there is no candidate with strength of at least 1.5. On the end screen: clear -> heading "What gave you away". Not clear -> heading "Your closest thing to a habit" and after the caught sentence add "That could be luck." null -> heading "Nothing gave you away", sentence "No habit stands out in these 40 passes." (use the real number of passes played). Never say the guard was guessing. Use "once" / "twice" when the caught count is 1 or 2. Update tools/measure.mjs to match (the "told they have a habit" columns count clear ones).
+
+2) src/board.js: today's leaderboard on this device only. WF.board = { today(), qualifies(score), add(initials, score), clear() }. Keep it in localStorage under one key as { day, rows } where day is the local calendar date; when the date changes the old rows are dropped. Keep the best 8, highest first; on equal scores the earlier one stays ahead. Only three letters A-Z and the score are stored, nothing else. If localStorage is unavailable or holds broken data, keep working from memory. A run with a score of 0 never qualifies. Refuse a short list of rude three-letter words: show the pad again with a gentle shake.
+
+3) End screen. On wide screens two columns: left = score, habit, the 40-pass ribbon; right = today's board. On phones upright: stacked in one screen without scrolling (score and habit first, then ribbon, then board area, then button). If the score qualifies, the right side first shows "Top 8 today" with three letter boxes and an A-Z letter pad with big keys plus a delete key. The third letter saves at once and shows the board with the new row highlighted. Letters can also be typed on a keyboard, Backspace deletes. Entering initials is optional: "Next player" is always there, one tap, and also Enter. Space must not type anything. If it doesn't qualify, show the board directly. Fix the empty gap in the middle and the overlapping ribbon rows on phones (each tile needs its own space), and the wide tiles in the 844x390 layout.
+
+4) Attract screen plays itself so that a passer-by understands without reading: a scripted player (a drawn hand that taps a gate, about one pass every 0.9 s) plays against the real guard with an obvious habit (left, middle, right, left...), so the guard starts out wrong and then catches it again and again; after 14 passes it changes to random picks and starts getting through again; after 24 passes it starts over with a new guard. Reuse createRun and the same animation code as real play; do not write a second version of it. Show a small bar along the bottom with today's best (up to 5: initials and score) or, when the board is empty, "Be the first on today's board". Tapping any gate stops the demo at once and starts a new run with that gate as the first pick.
+
+5) Leaving: no input on the end screen for 25 s, or no pick for 15 s during play, goes back to attract. Staff can clear today's board: press and hold the board title for 3 s, then a small "Clear today's board?" with Clear and Keep.
+
+6) Kiosk behaviour: no text selection, no context menu, no double-tap zoom, no pinch zoom on gates, no long-press callouts. Ignore key repeat.
+
+7) Offline: sw.js at the project root that stores every file the game needs on install and answers from the store first, then refreshes it in the background when online. Register it only on http or https. Add a small site.webmanifest (name Wrongfoot, display fullscreen, colours) and icon.svg (the guard's two eyes and big shoes on the three lane colours), both local.
+
+Split src/ui.js into sensible files if it goes much past 250 lines (for example src/stage.js for the gates, guard and runner animation, src/endscreen.js for the end screen). Run node --check on all files and tools/measure.mjs and report the habit tables exactly as printed.
+```
+
+Files after the run:
+
+```text
+ M index.html
+ M src/habit.js
+ M src/style.css
+ M src/ui.js
+ M tools/measure.mjs
+?? icon.svg
+?? site.webmanifest
+?? src/board.js
+?? src/endscreen.js
+?? src/input.js
+?? src/stage.js
+?? sw.js
+ index.html        |  53 ++++--
+ src/habit.js      |   9 +-
+ src/style.css     | 473 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/ui.js         | 302 +++++++++++++++-------------------
+ tools/measure.mjs |  12 +-
+ 5 files changed, 659 insertions(+), 190 deletions(-)
+```
+
+Outcome: works, looks rough. Played: the attract demo runs by itself, a tap starts a run, the letter pad and the board work, no console errors, no outside requests. The three habit levels read honestly. To send back: the end screen leaves half the screen empty on big displays and squashes the ribbon on phones; the demo hand is the same ink as the guard, so it cannot be seen; style.css has grown to 1192 lines of overrides on overrides and needs a clean rewrite.
+

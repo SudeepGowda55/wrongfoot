@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#16122b">
   <title>Wrongfoot</title>
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
@@ -28,6 +30,8 @@
       <h1>Wrongfoot</h1>
       <p>Pick a gate. Don't be predictable.</p>
     </section>
+
+    <div class="attract-board" id="attract-board" aria-live="polite"></div>
 
     <section class="play-hud" id="play-hud" aria-label="Run progress" hidden>
       <div class="hud-card timer-card">
@@ -57,18 +61,43 @@
       <path d="m36 31 16 4 5 26-11 3-7-17-7 14-11-5 11-22zM30 61l12 4-9 22-10-4zm16 4 10-5 12 20-9 6zM20 79l-6 10 16 7 4-9zM58 78l-8 9 14 10 6-8z"/>
     </svg>
 
+    <div class="demo-hand" id="demo-hand" aria-hidden="true">
+      <svg viewBox="0 0 100 120">
+        <path d="M37 106 21 79q-5-9 2-13 7-4 12 4l8 11V25q0-10 9-10t9 10v35l5-8q6-8 13-3l1 1q8-5 14 2l1 2q9-2 12 7l-4 28q-2 17-17 20z"/>
+        <path d="m52 62 1 11m14-13-5 12m19-8-8 11" fill="none" stroke="white" stroke-linecap="round" stroke-width="4"/>
+      </svg>
+    </div>
+
     <section class="finish-screen" id="finish-screen" aria-label="Run result" hidden>
-      <div class="finish-score" aria-live="polite">
-        <div class="finish-tally"><strong id="final-count">0</strong><span>of 40</span></div>
-        <p>Pure chance gets about 27.</p>
+      <div class="finish-result">
+        <div class="finish-score" aria-live="polite">
+          <div class="finish-tally"><strong id="final-count">0</strong><span>of 40</span></div>
+          <p>Pure chance gets about 27.</p>
+        </div>
+        <section class="finish-finding" aria-live="polite">
+          <h1 id="finish-heading">What gave you away</h1>
+          <div class="habit-example" id="habit-example" aria-hidden="true"></div>
+          <p id="habit-sentence"></p>
+          <p class="habit-caught" id="habit-caught"></p>
+          <p class="habit-caution" id="habit-caution" hidden>That could be luck.</p>
+        </section>
+        <div class="finish-ribbon" id="finish-ribbon" aria-label="All 40 passes"></div>
       </div>
-      <section class="finish-finding" aria-live="polite">
-        <h1 id="finish-heading">What gave you away</h1>
-        <div class="habit-example" id="habit-example" aria-hidden="true"></div>
-        <p id="habit-sentence"></p>
-        <p class="habit-caught" id="habit-caught"></p>
+      <section class="board-panel" aria-label="Today's leaderboard">
+        <h2 class="board-title" id="board-title">Today's board</h2>
+        <div class="board-clear-confirm" id="board-clear-confirm" role="group" aria-label="Clear today's board?" hidden>
+          <span>Clear today's board?</span>
+          <button type="button" id="clear-board">Clear</button>
+          <button type="button" id="keep-board">Keep</button>
+        </div>
+        <ol class="board-list" id="board-list" aria-label="Top scores"></ol>
+        <p class="board-empty" id="board-empty" hidden>No scores yet today.</p>
+        <div class="initials-entry" id="initials-entry" hidden>
+          <p class="initials-hint">Enter three letters (optional)</p>
+          <div class="initials-boxes" id="initials-boxes" aria-label="No initials entered" aria-live="polite"></div>
+          <div class="letter-pad" id="letter-pad" aria-label="Initials letter pad"></div>
+        </div>
       </section>
-      <div class="finish-ribbon" id="finish-ribbon" aria-label="All 40 passes"></div>
       <button class="next-player" id="next-player" type="button">Next player</button>
     </section>
 
@@ -79,6 +108,10 @@
   <script src="src/guard.js"></script>
   <script src="src/game.js"></script>
   <script src="src/habit.js"></script>
+  <script src="src/board.js"></script>
+  <script src="src/stage.js"></script>
+  <script src="src/endscreen.js"></script>
+  <script src="src/input.js"></script>
   <script src="src/ui.js"></script>
 </body>
 </html>
