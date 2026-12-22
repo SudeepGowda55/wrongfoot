@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16122b">
+  <title>Wrongfoot</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main class="game" id="game" data-screen="attract" aria-label="Wrongfoot">
+    <div class="gates" aria-label="Three gates">
+      <button class="gate gate--tangerine" type="button" data-gate="0" aria-label="Tangerine gate, round arch">
+        <span class="screen-reader-only">Tangerine gate, round arch</span>
+        <span class="gate-portal portal--arch" aria-hidden="true"><span class="door-panel panel--arch"></span></span>
+      </button>
+      <button class="gate gate--lilac" type="button" data-gate="1" aria-label="Lilac gate, pointed roof">
+        <span class="screen-reader-only">Lilac gate, pointed roof</span>
+        <span class="gate-portal portal--pointed" aria-hidden="true"><span class="door-panel panel--pointed"></span></span>
+      </button>
+      <button class="gate gate--emerald" type="button" data-gate="2" aria-label="Emerald gate, flat top">
+        <span class="screen-reader-only">Emerald gate, flat top</span>
+        <span class="gate-portal portal--flat" aria-hidden="true"><span class="door-panel panel--flat"></span></span>
+      </button>
+    </div>
+
+    <section class="attract-copy" id="attract-copy">
+      <h1>Wrongfoot</h1>
+      <p>Pick a gate. Don't be predictable.</p>
+    </section>
+
+    <section class="play-hud" id="play-hud" aria-label="Run progress" hidden>
+      <div class="hud-card timer-card">
+        <div class="timer-reading"><strong id="timer-value">60</strong><span>seconds</span></div>
+        <div class="timer-track" aria-hidden="true"><span id="timer-bar"></span></div>
+      </div>
+      <div class="hud-card through-card">
+        <strong id="through-count">0</strong><span>through</span>
+      </div>
+    </section>
+
+    <div class="guard" id="guard" aria-hidden="true">
+      <svg viewBox="0 0 180 250" role="presentation">
+        <path class="guard-ink" d="M59 157h20v60H62l-8-44zm42 0h20l18 57-18 5-23-44z"/>
+        <path class="guard-ink" d="M55 30q0-12 12-12h46q12 0 12 12v130q0 12-12 12H67q-12 0-12-12z"/>
+        <circle class="guard-eye" cx="78" cy="69" r="18"/>
+        <circle class="guard-eye" cx="111" cy="69" r="18"/>
+        <circle class="guard-pupil" cx="82" cy="72" r="6"/>
+        <circle class="guard-pupil" cx="115" cy="72" r="6"/>
+        <ellipse class="guard-shoe" cx="55" cy="226" rx="33" ry="17"/>
+        <ellipse class="guard-shoe" cx="132" cy="226" rx="34" ry="17"/>
+      </svg>
+    </div>
+
+    <svg class="runner" id="runner" viewBox="0 0 70 100" aria-hidden="true">
+      <circle cx="43" cy="14" r="12"/>
+      <path d="m36 31 16 4 5 26-11 3-7-17-7 14-11-5 11-22zM30 61l12 4-9 22-10-4zm16 4 10-5 12 20-9 6zM20 79l-6 10 16 7 4-9zM58 78l-8 9 14 10 6-8z"/>
+    </svg>
+
+    <section class="finish-screen" id="finish-screen" aria-label="Run result" hidden>
+      <div class="finish-score" aria-live="polite"><strong id="final-count">0</strong><span>of 40</span></div>
+      <button class="next-player" id="next-player" type="button">Next player</button>
+    </section>
+
+    <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+  </main>
+
+  <script src="src/guard.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>
