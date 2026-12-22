@@ -1,6 +1,7 @@
 # Junie run log
 
 Every prompt sent to Junie CLI for this project, with its session id and what came back, in order. Failures stay in.
+"I" in this log is a second AI assistant that wrote the prompts and checked the results under the entrant's direction.
 Junie CLI 26.12.2 (4327.11), free tier, run non-interactively from the project folder.
 
 ## slice-1-full-run

@@ -4,6 +4,8 @@ Junie, the JetBrains coding agent, wrote all of the game code. It ran as Junie C
 
 Every prompt, session id, run time and outcome is in [`.junie/log.md`](.junie/log.md), in order. This page is the short version.
 
+Junie did not work alone. A second AI assistant, working under the entrant's direction, wrote the task prompts, played and measured each result, and wrote these documents. One agent built, the other one checked and sent the faults back. Where the log says "I", that is the second assistant.
+
 ## The way of working
 
 1. Write one task for one slice of the game. Say what must be true at the end and what must not change.
@@ -52,4 +54,4 @@ That is about 87 minutes of Junie's time in 14 runs.
 
 - The move data (`data/`) comes from a published study, and `tools/prep-human-data.py`, which cuts it down, was written outside Junie.
 - The two fonts are open fonts by other people.
-- The task texts, the guidelines, the log, the licence, the README and this page were not written by Junie.
+- The task texts, the guidelines, the log, the README and this page were written by the second assistant, which also ran the checks. The licence is the standard MIT text.

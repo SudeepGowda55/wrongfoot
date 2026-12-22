@@ -6,7 +6,7 @@ You get through when you go where the guard didn't expect you. It picks its gate
 
 ![The guard blocks the right gate](docs/play.png)
 
-A booth mini game for Category 3 (Event Mini Game) of the Cloud9 x JetBrains hackathon. The game code was written by Junie, the JetBrains coding agent. [AI_SHOWCASE.md](AI_SHOWCASE.md) tells how that went, and [.junie/log.md](.junie/log.md) has every prompt, session id and outcome, failures included.
+A booth mini game for Category 3 (Event Mini Game) of the Cloud9 x JetBrains hackathon. The game code was written by Junie, the JetBrains coding agent. A second AI assistant, under the entrant's direction, wrote Junie's tasks and checked every result. [AI_SHOWCASE.md](AI_SHOWCASE.md) tells how that went, and [.junie/log.md](.junie/log.md) has every prompt, session id and outcome, failures included.
 
 ## Run it
 
