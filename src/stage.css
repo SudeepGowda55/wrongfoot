@@ -611,7 +611,7 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  padding: 6px max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  padding: 6px calc(max(12px, env(safe-area-inset-right)) + 56px) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   border-top: var(--outline) solid var(--paper);
   background: var(--ink);
   color: var(--lilac-light);
@@ -623,18 +623,20 @@
 }
 
 .attract-tagline {
+  max-width: 100%;
   margin: 0;
   color: var(--paper);
   font-family: Lexend, sans-serif;
   font-size: clamp(20px, 2.97vw, 38px);
   font-weight: 800;
   line-height: 1.1;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .attract-board-status {
   display: flex;
-  flex-wrap: nowrap;
+  width: 100%;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 2px clamp(6px, 1vw, 12px);
   color: var(--lilac-light);
@@ -659,10 +661,71 @@
   grid-template-columns: repeat(40, minmax(0, 1fr));
   grid-auto-rows: auto;
   gap: clamp(2px, 0.45vw, 6px);
-  padding: 9px max(12px, env(safe-area-inset-right)) max(9px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  min-height: calc(56px + env(safe-area-inset-bottom));
+  padding: 9px calc(max(12px, env(safe-area-inset-right)) + 56px) max(9px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   border-top: var(--outline) solid var(--paper);
   background: var(--ink);
   pointer-events: none;
+}
+
+.mute-button {
+  position: absolute;
+  z-index: 20;
+  top: 50%;
+  right: max(8px, env(safe-area-inset-right));
+  display: grid;
+  width: 48px;
+  min-width: 44px;
+  height: 48px;
+  min-height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translateY(-50%);
+}
+
+.mute-button svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5px;
+}
+
+.mute-button svg > path:first-child {
+  fill: currentColor;
+  stroke: none;
+}
+
+.mute-button:focus-visible {
+  outline: 3px solid var(--tangerine);
+  outline-offset: 2px;
+}
+
+.mute-button[aria-pressed="false"] .sound-waves,
+.mute-button[aria-pressed="true"] .sound-muted-mark {
+  display: none;
+}
+
+.game[data-screen="attract"] > .mute-button {
+  display: none;
+}
+
+.game[data-screen="play"] > .mute-button {
+  top: auto;
+  bottom: max(4px, env(safe-area-inset-bottom));
+  transform: none;
+}
+
+.game[data-screen="end"] .mute-button {
+  display: none;
 }
 
 .game[data-screen="attract"] .ribbon {
@@ -791,7 +854,7 @@
   .ribbon {
     grid-template-columns: repeat(20, minmax(0, 1fr));
     gap: 2px;
-    padding: 7px max(6px, env(safe-area-inset-right)) max(7px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    padding: 7px calc(max(6px, env(safe-area-inset-right)) + 56px) max(7px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
   }
 
   .ribbon-tile {

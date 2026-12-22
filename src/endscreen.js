@@ -28,6 +28,12 @@
   let holdTimer = null;
   let scoreFrame = 0;
   let dimTimer = null;
+  let stampTimers = [];
+
+  function clearStampTimers() {
+    stampTimers.forEach(timer => window.clearTimeout(timer));
+    stampTimers = [];
+  }
 
   function reducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -94,6 +100,7 @@
   }
 
   function renderHabit(habit, state) {
+    clearStampTimers();
     habitExample.replaceChildren();
     habitExample.classList.remove('is-long');
     habitCaught.hidden = true;
@@ -125,6 +132,8 @@
         icon.style.setProperty('--stamp-delay', `${890 + index * 45}ms`);
       }
       habitExample.append(icon);
+      const delay = reducedMotion() ? index * 45 : 890 + index * 45;
+      stampTimers.push(window.setTimeout(() => WF.sound.play('stamp'), delay));
     });
 
     if (habit.kind === 'gate') {
@@ -244,6 +253,7 @@
 
   function addLetter(letter) {
     if (!entry.hidden && initials.length < 3 && /^[A-Z]$/.test(letter)) {
+      WF.sound.play('key');
       initials += letter;
       renderBoxes();
       if (initials.length === 3) submitInitials();

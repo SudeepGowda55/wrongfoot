@@ -72,6 +72,7 @@
     ]);
 
     document.addEventListener('keydown', event => {
+      WF.sound.unlock();
       activeKeys.add(event.code || event.key);
       const screen = currentScreen();
       if (screen === 'end' && endActivity()) {
@@ -95,6 +96,11 @@
         }
         return;
       }
+      if (event.key.toLowerCase() === 'm') {
+        event.preventDefault();
+        WF.sound.toggle();
+        return;
+      }
       const gateNumber = keysToGates.get(event.key.length === 1 ? event.key.toLowerCase() : event.key);
       if (gateNumber !== undefined) {
         event.preventDefault();
@@ -111,6 +117,7 @@
     }, true);
 
     document.addEventListener('pointerdown', event => {
+      WF.sound.unlock();
       activePointers.add(event.pointerId);
       if (currentScreen() === 'end' && endActivity()) blockEvent(event);
     }, true);

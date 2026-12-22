@@ -406,3 +406,56 @@ Files after the run:
 ```
 
 Outcome: worked, seven of nine points right. Two not: the passes outside the habit are still not dimmed (the drop-in animation keeps its end opacity and wins over the class), and the letter pad has 9 columns on upright phones instead of 7 and leaves space unused. Both go into the next run.
+
+## slice-8-sound
+
+- Started 23 Dec 02:54 IST
+
+```text
+Read .junie/guidelines.md first and follow it. Next piece: sound, with a mute button. There is no sound at all yet.
+
+1) src/sound.js: WF.sound = { play(name), muted, toggle() }. Everything is made live with the Web Audio API (oscillators, short noise bursts, gain envelopes). No audio files. The AudioContext is created or resumed on the first real tap or key press (browsers block it before), and everything keeps working silently when Web Audio is missing. Overall level moderate, through one master gain and a DynamicsCompressor, so that quick tapping never distorts.
+ Sounds, each short, dry and toy-like, matching a wooden toy theatre:
+ - "through": door creak-free whoosh (filtered noise, 90 ms) and two quick rising wooden notes (marimba-like: sine plus a quiet 4th harmonic, fast decay). The notes climb a pentatonic scale with each pass got through in a row, and start again after a catch.
+ - "caught": a rubber shoe squeak (a fast pitch bend, 60 ms) and a low soft thud (sine 110 to 55 Hz, 140 ms).
+ - "tick": a dry wood click for each of the last 10 seconds.
+ - "end": a short four-note phrase, brighter when the score is above 27, lower when below.
+ - "stamp": a soft stamp for each habit icon on the end screen, and "key" for a letter key.
+ The attract demo is silent.
+2) Mute: a round icon button (drawn speaker, inline SVG; crossed out when muted), at least 44x44 px, at the right end of the ink bar at the bottom on both the attract and the play screen, never inside a lane. Make room for it so that it doesn't cover the ribbon, the instruction or the scores. aria-label "Sound on" / "Sound off" with aria-pressed. The key M does the same on the attract and play screens, not on the end screen where M is a letter. Tapping it never starts a run or counts as a pick. The choice is kept in localStorage and survives a reload; if storage is not available it still works for the session.
+3) Call the sounds from ui.js / endscreen.js at the moment of the event. They must not delay anything.
+4) Add src/sound.js to index.html and sw.js, and raise the cache name to wrongfoot-v3.
+
+Run node --check on all js files and list what changed.
+
+5) Also correct these leftovers on the end screen (src/end.css, src/endscreen.js, index.html):
+ - Passes outside the habit are not dimmed: the ribbon-drop animation fills forwards with opacity 1, so .is-dimmed never shows. Make the dimming really visible at opacity 0.35 after the intro, and at once with reduced motion.
+ - Letter pad: upright phones get 9 x 3 because a later media query overrides the 7 x 4 one. Upright phones and all wide screens at least 480 px high: 7 columns x 4 rows with the delete key two columns wide. Only screens lower than 480 px: 9 x 3. The rows must grow to fill the height that is free in the panel (grid rows 1fr, no fixed clamp), up to 1.1 times the key width.
+ - The peeking guard: at 844x390 its head is cut off by the top of the screen; make it smaller there. Its hands are square blocks; make them round fists resting on the panel's top edge.
+```
+
+- Took 367 s, exit code 0
+- Session: `session-261223-025428-xgbt`
+
+Files after the run:
+
+```text
+ M index.html
+ M src/end.css
+ M src/endscreen.js
+ M src/input.js
+ M src/stage.css
+ M src/ui.js
+ M sw.js
+?? src/sound.js
+ index.html       | 18 +++++++++++++-
+ src/end.css      | 39 +++++++++++++++++-------------
+ src/endscreen.js | 10 ++++++++
+ src/input.js     |  7 ++++++
+ src/stage.css    | 73 ++++++++++++++++++++++++++++++++++++++++++++++++++++----
+ src/ui.js        | 16 +++++++++++++
+ sw.js            |  3 ++-
+ 7 files changed, 143 insertions(+), 23 deletions(-)
+```
+
+Outcome: worked. Checked: mute is a separate button, never starts a run, survives a reload; M works; with the network cut the page reloads with its fonts and plays; it also plays opened as a file. Three things found by testing: (1) sounds are far too quiet for a booth (rendered offline, the loudest single sound peaks at 0.12 of full scale, the tick at 0.005); (2) on tall screens wider than 700 px, such as a portrait kiosk (1080x1920) or a tablet, the end screen uses the wide layout and falls apart, which my own size list never asked for; (3) letter key rows are spread apart.

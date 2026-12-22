@@ -50,6 +50,13 @@
     <div class="attract-board" id="attract-board" aria-live="polite">
       <p class="attract-tagline">Pick a gate. Don't be predictable.</p>
       <div id="attract-board-status" class="attract-board-status"></div>
+      <button class="mute-button" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 12v8h6l8 6V6l-8 6z"/>
+          <path class="sound-waves" d="M22 11q6 5 0 10m3-14q9 9 0 18"/>
+          <path class="sound-muted-mark" d="m22 12 7 8m0-8-7 8"/>
+        </svg>
+      </button>
     </div>
 
     <section class="play-hud" id="play-hud" aria-label="Run progress" hidden>
@@ -133,7 +140,8 @@
           <svg class="finding-guard" id="finding-guard" viewBox="0 0 180 132" aria-hidden="true">
             <path class="finding-guard-head" d="M24 118V52Q24 10 66 10h48q42 0 42 42v66z"/>
             <path class="finding-guard-arm" d="M39 79 15 105m126-26 24 26"/>
-            <path class="finding-guard-hand" d="M4 126v-13q0-12 9-12 7 0 9 8l2-7q2-8 8-6 6 2 4 10l5 8v12zm172 0v-13q0-12-9-12-7 0-9 8l-2-7q-2-8-8-6-6 2-4 10l-5 8v12z"/>
+            <circle class="finding-guard-hand" cx="17" cy="115" r="12"/>
+            <circle class="finding-guard-hand" cx="163" cy="115" r="12"/>
             <g class="guard-eyes-open">
               <ellipse cx="69" cy="54" rx="14" ry="17"/>
               <ellipse cx="111" cy="54" rx="14" ry="17"/>
@@ -175,6 +183,13 @@
     </section>
 
     <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+    <button class="mute-button" type="button" aria-label="Sound on" aria-pressed="true">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 12v8h6l8 6V6l-8 6z"/>
+        <path class="sound-waves" d="M22 11q6 5 0 10m3-14q9 9 0 18"/>
+        <path class="sound-muted-mark" d="m22 12 7 8m0-8-7 8"/>
+      </svg>
+    </button>
   </main>
 
   <script src="src/prior.js"></script>
@@ -183,6 +198,7 @@
   <script src="src/habit.js"></script>
   <script src="src/board.js"></script>
   <script src="src/stage.js"></script>
+  <script src="src/sound.js"></script>
   <script src="src/endscreen.js"></script>
   <script src="src/input.js"></script>
   <script src="src/ui.js"></script>

@@ -21,6 +21,11 @@
   let endTimer = null;
   let throughPopTimer = null;
   let renderedThrough = 0;
+  let lastClockSecond = seconds;
+
+  document.querySelectorAll('.mute-button').forEach(button => {
+    button.addEventListener('click', () => WF.sound.toggle());
+  });
 
   function makeTiles() {
     Array.from({ length: passes }, () => {
@@ -104,6 +109,7 @@
     inputLocked = true;
     window.clearTimeout(inactivityTimer);
     WF.stage.reset();
+    WF.sound.play('end', run.state.through);
     WF.endScreen.render(run, returnToAttract);
     showScreen('end');
     kioskInput.beginEndInputGuard();
@@ -114,6 +120,13 @@
   function updateClock() {
     if (screen !== 'play') return;
     const state = run.tick(performance.now());
+    const currentSecond = Math.ceil(state.timeLeft);
+    if (currentSecond < lastClockSecond && currentSecond <= 10) {
+      for (let second = lastClockSecond - 1; second >= Math.max(currentSecond, 1); second -= 1) {
+        WF.sound.play('tick');
+      }
+    }
+    lastClockSecond = currentSecond;
     renderRun();
     if (state.done) {
       if (!inputLocked) showEnd();
@@ -152,6 +165,7 @@
       if (run.state.done && !demo) showEnd();
       return;
     }
+    if (!demo) WF.sound.play(result.caught ? 'caught' : 'through');
     inputLocked = true;
     if (!demo) armPlayTimeout();
     WF.stage.animate(result, () => finishPick(demo), demo);
@@ -186,8 +200,10 @@
     window.clearTimeout(inactivityTimer);
     WF.stage.reset();
     WF.stage.hideHand();
+    WF.sound.reset();
     run = WF.createRun({ guard: WF.createGuard(), passes, seconds });
     inputLocked = false;
+    lastClockSecond = seconds;
     showScreen('play');
     renderRun();
     resolvePick(firstGate);

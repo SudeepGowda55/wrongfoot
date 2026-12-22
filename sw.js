@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wrongfoot-v2';
+const CACHE_NAME = 'wrongfoot-v3';
 const FILES = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const FILES = [
   './src/habit.js',
   './src/board.js',
   './src/stage.js',
+  './src/sound.js',
   './src/endscreen.js',
   './src/input.js',
   './src/ui.js'
