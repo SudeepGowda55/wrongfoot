@@ -313,3 +313,55 @@ Files after the run:
 ```
 
 Outcome: worked first time, all eleven points visible in the screenshots on five sizes. This is the look of the game. Small things left for the polish run: a caught player covers the guard's face, and the second line in the bottom bar is too small.
+
+## slice-7-end-screen
+
+- Started 23 Dec 02:27 IST
+
+```text
+Read .junie/guidelines.md first and follow it. Now the END SCREEN gets its real look. Files: index.html (finish-screen section), src/end.css (rewrite it from scratch), src/endscreen.js, src/input.js and src/ui.js only where named. Do not touch the attract and play screens, rules, guard logic, habit maths or board storage.
+
+What is wrong now: text is tiny, half of the screen is empty on big displays, the ribbon tiles are squashed on phones and hard to read, and players who are still tapping when the run ends hit "Next player" or type initials by accident.
+
+The look is the same flat poster as the play screen: thick ink outlines, saturated colour, Bagel Fat One for headings, numbers and buttons, Lexend for sentences. Page colour paper. Size type from the screen (vmin / clamp) so that it fills the screen and can be read from 2 metres.
+
+Layout on wide screens (width at least 700 px), three areas that fill the whole screen with no dead space:
+- Left, about 62% of the width: the result.
+  - Score: the number very large (about 24vh high) with "of 40" beside it, and under "of 40" the line "Pure chance gets about 27."
+  - The finding, the most important thing on the screen, inside a big panel in lilac with a thick ink outline: heading "What gave you away" (about 5.5vh), then the habit drawn with big gate icons (about 15vh high) joined by thick ink arrows (draw the arrow in SVG or CSS, not a text character), then the sentence (about 3.4vh, bold) and the caught sentence. The guard peeks over the top right edge of this panel: only its head with the two eyes, small inline SVG, looking at the icons. When there is no habit, the panel is emerald and the guard's eyes are closed.
+- Right, about 38%: today's board on a solid ink panel, paper text. Either the letter pad (keys at least 44 px high on 1280x800 and larger on 1920x1080, filling the panel) or the board with 8 big rows, own row in pink. Below it the "Next player" button: full width of this column, at least 12vh high, pink #ff2e74 (var(--player)) with ink text and a thick ink outline.
+- Bottom, across the full width: all 40 passes in ONE row. Each tile is the chosen gate's icon in its colour, about 2.2% of the width, on an ink bar. A pass where the guard caught the player has the guard's two white eyes below the icon, not on top of it. The passes that belong to the habit stand up higher and stay in full colour; the others are dimmed to about 35%.
+
+Phones upright (below 700 px wide and taller than wide), one column in this order: score row, finding panel, the 40 passes in two rows of 20 (each tile at least 14 px wide and 20 px high, eyes under the icon), board area, "Next player" across the full width at least 56 px high. Everything must fit in 360x640 without scrolling and spread out nicely at 390x844: use the free height for larger icons, larger letter keys and more space, not for a gap in the middle. Smallest text 14 px.
+Phones on their side (844x390): the wide layout, but smaller; smallest text 13 px, letter keys at least 34 px high.
+The letter pad must have complete rows: 26 letters plus delete is 27 keys, so 9 columns x 3 rows on wide screens; on phones 7 columns x 4 rows with the delete key two columns wide.
+
+Motion, short, about 1.2 s in total and never blocking: the score counts up; the 40 tiles drop in from left to right; then the habit tiles jump up one after another while the matching gate icons in the panel are stamped in. With prefers-reduced-motion everything is simply there.
+
+Accidental taps: when the end screen opens, ignore taps and keys until there has been no tap or key for 600 ms, but for no longer than 2 s, counted from the moment it opens. During this time "Next player" is shown a little paler. This must cover the pointer, the click and the keyboard.
+
+The text "Enter three letters (optional)" becomes "Your initials for today's board". After 3 letters the board shows with the player's own row marked.
+
+Keep the hold-for-3-seconds clear on the board title working. Run node --check on all js files and list what changed.
+```
+
+- Took 448 s, exit code 0
+- Session: `session-261223-022735-19dk`
+
+Files after the run:
+
+```text
+ M index.html
+ M src/end.css
+ M src/endscreen.js
+ M src/input.js
+ M src/ui.js
+ index.html       |  54 +++--
+ src/end.css      | 611 +++++++++++++++++++++++++++++++++++++++----------------
+ src/endscreen.js |  58 +++++-
+ src/input.js     | 108 +++++++++-
+ src/ui.js        |   4 +-
+ 5 files changed, 631 insertions(+), 204 deletions(-)
+```
+
+Outcome: worked. The structure is right and nothing scrolls on five sizes. Mashing keys or tapping on for 6 passes after the end no longer skips the screen or types initials. To send back: the pointed gate icon lost its outline and lilac on lilac is weak, the finding panel is mostly empty on wide screens, one board row stretches over the whole panel, the peeking guard is white instead of ink, narrow letter keys, passes outside the habit aren't dimmed.

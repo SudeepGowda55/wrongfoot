@@ -126,34 +126,48 @@
     <section class="finish-screen" id="finish-screen" aria-label="Run result" hidden>
       <div class="finish-result">
         <div class="finish-score" aria-live="polite">
-          <div class="finish-tally"><strong id="final-count">0</strong><span>of 40</span></div>
-          <p>Pure chance gets about 27.</p>
+          <strong id="final-count">0</strong>
+          <div class="finish-score-copy"><span>of 40</span><p>Pure chance gets about 27.</p></div>
         </div>
-        <section class="finish-finding" aria-live="polite">
+        <section class="finish-finding no-habit" id="finish-finding" aria-live="polite">
+          <svg class="finding-guard" id="finding-guard" viewBox="0 0 76 48" aria-hidden="true">
+            <path class="finding-guard-head" d="M4 47V25Q4 4 25 4h26q21 0 21 21v22z"/>
+            <g class="guard-eyes-open">
+              <ellipse cx="28" cy="26" rx="8" ry="10"/>
+              <ellipse cx="51" cy="26" rx="8" ry="10"/>
+              <circle class="guard-pupil" cx="23" cy="28" r="3"/>
+              <circle class="guard-pupil" cx="46" cy="28" r="3"/>
+            </g>
+            <g class="guard-eyes-closed">
+              <path d="M19 27q9 8 18 0m5 0q9 8 18 0"/>
+            </g>
+          </svg>
           <h1 id="finish-heading">What gave you away</h1>
           <div class="habit-example" id="habit-example" aria-hidden="true"></div>
           <p id="habit-sentence"></p>
           <p class="habit-caught" id="habit-caught"></p>
           <p class="habit-caution" id="habit-caution" hidden>That could be luck.</p>
         </section>
-        <div class="finish-ribbon" id="finish-ribbon" aria-label="All 40 passes"></div>
       </div>
-      <section class="board-panel" aria-label="Today's leaderboard">
-        <h2 class="board-title" id="board-title">Today's board</h2>
-        <div class="board-clear-confirm" id="board-clear-confirm" role="group" aria-label="Clear today's board?" hidden>
-          <span>Clear today's board?</span>
-          <button type="button" id="clear-board">Clear</button>
-          <button type="button" id="keep-board">Keep</button>
-        </div>
-        <ol class="board-list" id="board-list" aria-label="Top scores"></ol>
-        <p class="board-empty" id="board-empty" hidden>No scores yet today.</p>
-        <div class="initials-entry" id="initials-entry" hidden>
-          <p class="initials-hint">Enter three letters (optional)</p>
-          <div class="initials-boxes" id="initials-boxes" aria-label="No initials entered" aria-live="polite"></div>
-          <div class="letter-pad" id="letter-pad" aria-label="Initials letter pad"></div>
-        </div>
-      </section>
-      <button class="next-player" id="next-player" type="button">Next player</button>
+      <div class="finish-ribbon" id="finish-ribbon" aria-label="All 40 passes"></div>
+      <div class="board-column">
+        <section class="board-panel" aria-label="Today's leaderboard">
+          <h2 class="board-title" id="board-title">Today's board</h2>
+          <div class="board-clear-confirm" id="board-clear-confirm" role="group" aria-label="Clear today's board?" hidden>
+            <span>Clear today's board?</span>
+            <button type="button" id="clear-board">Clear</button>
+            <button type="button" id="keep-board">Keep</button>
+          </div>
+          <ol class="board-list" id="board-list" aria-label="Top scores"></ol>
+          <p class="board-empty" id="board-empty" hidden>No scores yet today.</p>
+          <div class="initials-entry" id="initials-entry" hidden>
+            <p class="initials-hint">Your initials for today's board</p>
+            <div class="initials-boxes" id="initials-boxes" aria-label="No initials entered" aria-live="polite"></div>
+            <div class="letter-pad" id="letter-pad" aria-label="Initials letter pad"></div>
+          </div>
+        </section>
+        <button class="next-player" id="next-player" type="button">Next player</button>
+      </div>
     </section>
 
     <div class="ribbon" id="ribbon" aria-hidden="true"></div>

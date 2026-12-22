@@ -2,6 +2,7 @@
   const passes = 40;
   const finishTiles = document.getElementById('finish-ribbon');
   const finishHeading = document.getElementById('finish-heading');
+  const finishFinding = document.getElementById('finish-finding');
   const habitExample = document.getElementById('habit-example');
   const habitSentence = document.getElementById('habit-sentence');
   const habitCaught = document.getElementById('habit-caught');
@@ -20,6 +21,28 @@
   let score = 0;
   let highlightIndex = -1;
   let holdTimer = null;
+  let scoreFrame = 0;
+
+  function reducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function countScore(target) {
+    window.cancelAnimationFrame(scoreFrame);
+    if (reducedMotion()) {
+      finalCount.textContent = String(target);
+      return;
+    }
+    const started = performance.now();
+    const duration = 420;
+    const tick = now => {
+      const progress = Math.min(1, (now - started) / duration);
+      finalCount.textContent = String(Math.floor(target * progress));
+      if (progress < 1) scoreFrame = window.requestAnimationFrame(tick);
+      else scoreFrame = 0;
+    };
+    scoreFrame = window.requestAnimationFrame(tick);
+  }
 
   function makeTiles() {
     Array.from({ length: passes }, () => {
@@ -49,6 +72,7 @@
     habitExample.replaceChildren();
     habitCaught.hidden = true;
     habitCaution.hidden = true;
+    finishFinding.classList.toggle('no-habit', !habit);
     if (!habit) {
       finishHeading.textContent = 'Nothing gave you away';
       habitSentence.textContent = `No habit stands out in these ${state.moves.length} passes.`;
@@ -58,13 +82,21 @@
     finishHeading.textContent = habit.clear ? 'What gave you away' : 'Your closest thing to a habit';
     exampleSequence(habit).forEach((gate, index) => {
       if (index > 0) {
-        const arrow = document.createElement('span');
-        arrow.className = 'habit-arrow';
-        arrow.textContent = '→';
+        const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        arrow.setAttribute('class', 'habit-arrow');
+        arrow.setAttribute('viewBox', '0 0 40 40');
+        arrow.setAttribute('aria-hidden', 'true');
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        line.setAttribute('d', 'M4 20h28M22 8l12 12-12 12');
+        arrow.append(line);
         habitExample.append(arrow);
       }
       const icon = document.createElement('span');
       icon.className = `gate-icon gate-icon--${gate}`;
+      if (!reducedMotion()) {
+        icon.classList.add('is-stamping');
+        icon.style.setProperty('--stamp-delay', `${890 + index * 45}ms`);
+      }
       habitExample.append(icon);
     });
 
@@ -88,14 +120,29 @@
 
   function renderRibbon(state, habit) {
     const positions = new Set(habit ? habit.positions : []);
+    const positionOrder = new Map(Array.from(positions).sort((left, right) => left - right)
+      .map((position, index) => [position, index]));
+    const positionCount = positionOrder.size;
     Array.from(finishTiles.children).forEach((tile, index) => {
       const icon = tile.firstElementChild;
       tile.className = 'ribbon-tile end-ribbon-tile';
+      tile.style.removeProperty('--habit-delay');
+      tile.style.setProperty('--tile-index', String(index));
+      if (!reducedMotion()) tile.classList.add('is-animating');
       icon.hidden = index >= state.moves.length;
       if (index >= state.moves.length) return;
       icon.className = `ribbon-gate-icon gate-icon gate-icon--${state.moves[index]}`;
       if (state.moves[index] === state.picks[index]) tile.classList.add('is-caught');
-      if (habit) tile.classList.add(positions.has(index) ? 'is-habit' : 'is-dimmed');
+      if (habit) {
+        if (positions.has(index)) {
+          tile.classList.add('is-habit');
+          const rank = positionOrder.get(index);
+          const delay = positionCount < 2 ? 890 : 890 + (rank / (positionCount - 1)) * 60;
+          tile.style.setProperty('--habit-delay', `${delay}ms`);
+        } else {
+          tile.classList.add('is-dimmed');
+        }
+      }
     });
   }
 
@@ -222,10 +269,11 @@
       initials = '';
       highlightIndex = -1;
       clearConfirm.hidden = true;
-      finalCount.textContent = String(score);
+      finalCount.textContent = '0';
       const habit = WF.findHabit(state.moves, state.picks);
       renderHabit(habit, state);
       renderRibbon(state, habit);
+      countScore(score);
       const qualifies = WF.board.qualifies(score);
       boardTitle.textContent = qualifies ? 'Top 8 today' : "Today's board";
       entry.hidden = !qualifies;

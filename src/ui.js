@@ -105,6 +105,7 @@
     WF.stage.reset();
     WF.endScreen.render(run, returnToAttract);
     showScreen('end');
+    kioskInput.beginEndInputGuard();
     WF.endScreen.focusNext();
     armEndTimeout();
   }
@@ -221,9 +222,8 @@
     startDemo();
   }
 
-  WF.bindKioskInput({
+  const kioskInput = WF.bindKioskInput({
     gates,
-    finishScreen,
     currentScreen: () => screen,
     pickGate,
     onEndInput: armEndTimeout,
