@@ -33,8 +33,9 @@ Two files kept this steady. [`.junie/guidelines.md`](.junie/guidelines.md) holds
 | 10. Two last touches | 76 s | Worked |
 | 11. A longer memory for the guard | 127 s | Right first time |
 | 12. A true picture of the habit, light inside the arch | 86 s | Right first time |
+| 13. Link preview tags for the hosted page | 45 s | Right first time |
 
-That is about 87 minutes of Junie's time in 14 runs.
+That is about 88 minutes of Junie's time in 15 runs.
 
 ## Key challenges
 

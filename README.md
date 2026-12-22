@@ -4,6 +4,8 @@ Three gates, 40 passes, one guard who is learning you. Pick a gate. Don't be pre
 
 You get through when you go where the guard didn't expect you. It picks its gate before you tap, and it picks better the longer it has watched you. At the end the game shows the exact habit that gave you away.
 
+**Play it: [wrongfoot.vercel.app](https://wrongfoot.vercel.app)**
+
 ![The guard blocks the right gate](docs/play.png)
 
 A booth mini game for Category 3 (Event Mini Game) of the Cloud9 x JetBrains hackathon. The game code was written by Junie, the JetBrains coding agent. A second AI assistant, under the entrant's direction, wrote Junie's tasks and checked every result. [AI_SHOWCASE.md](AI_SHOWCASE.md) tells how that went, and [.junie/log.md](.junie/log.md) has every prompt, session id and outcome, failures included.
@@ -91,6 +93,7 @@ What these numbers do not say:
 |---|---|
 | `index.html`, `src/` | the game: plain HTML, CSS and JavaScript, no framework |
 | `sw.js`, `site.webmanifest`, `icon.svg` | offline use and home-screen install |
+| `og.png` | the link preview picture, a screenshot of the hosted game |
 | `tools/learn-prior.mjs` | makes `src/prior.js` from the data |
 | `tools/measure.mjs` | prints the tables above from the shipped code |
 | `tools/prep-human-data.py` | makes `data/human-moves.json` from the authors' file |
