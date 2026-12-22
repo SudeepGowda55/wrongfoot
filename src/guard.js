@@ -53,23 +53,19 @@
     return counts.map(count => (count + 1) / (total + 3));
   }
 
-  function afterSameLast(history) {
-    if (history.length === 0) return null;
-    const last = history[history.length - 1];
+  function afterSameLast(history, length) {
+    if (history.length < length) return null;
+    const start = history.length - length;
     const counts = [0, 0, 0];
-    for (let index = 1; index < history.length; index += 1) {
-      if (history[index - 1] === last) counts[history[index]] += 1;
-    }
-    return smoothed(counts);
-  }
-
-  function afterSameLastTwo(history) {
-    if (history.length < 2) return null;
-    const first = history[history.length - 2];
-    const second = history[history.length - 1];
-    const counts = [0, 0, 0];
-    for (let index = 2; index < history.length; index += 1) {
-      if (history[index - 2] === first && history[index - 1] === second) {
+    for (let index = length; index < history.length; index += 1) {
+      let matches = true;
+      for (let offset = 0; offset < length; offset += 1) {
+        if (history[index - length + offset] !== history[start + offset]) {
+          matches = false;
+          break;
+        }
+      }
+      if (matches) {
         counts[history[index]] += 1;
       }
     }
@@ -100,13 +96,13 @@
         }
 
         if (live) {
-          const sameLast = afterSameLast(moves);
-          const sameLastTwo = afterSameLastTwo(moves);
+          const sameLast = [1, 2, 3, 4].map(length => afterSameLast(moves, length));
           const sameStep = afterSameStep(moves);
 
           for (const gate of gates) {
-            if (sameLast) scores[gate] *= sameLast[gate];
-            if (sameLastTwo) scores[gate] *= sameLastTwo[gate];
+            for (const probabilities of sameLast) {
+              if (probabilities) scores[gate] *= probabilities[gate];
+            }
             if (sameStep) scores[gate] *= sameStep[step(moves[moves.length - 1], gate)];
           }
         }

@@ -35,16 +35,16 @@ Your score is the number of passes you got through. A player picking truly at ra
 
 **The problem.** A booth game has seconds to explain itself, one minute to be worth it, and a queue behind it. Most quick games test reaction or trivia, so the same few people win and there is little to talk about afterwards. Wrongfoot tests something everyone thinks they are good at and isn't: being random. The rule is one short sentence, the attract screen shows it without words, and every player leaves with a sentence about themselves.
 
-**The approach.** The whole game is one idea, so the build order followed the idea: first a full run with a guard that guesses, then the guard that learns, then the screen that names the habit, then the booth flow, then look and sound. After each step the game was played at several screen sizes and the faults went back to Junie as the next task.
+**The approach.** The whole game is one idea, so the build order followed the idea: first a full run with a guard that guesses, then the guard that learns, then the screen that names the habit, then the booth flow, then look and sound. After each step the result was checked, nearly always by playing it in a browser, and the faults went back to Junie as the next task.
 
-**How the guard works.** Before each pass, the guard scores the three gates by multiplying four small estimates and goes to the best one. Ties are broken at random.
+**How the guard works.** Before each pass, the guard scores the three gates by multiplying a few small estimates and goes to the best one. Ties are broken at random.
 
 1. A starting idea of how people play, learned from real people (see below).
 2. What you did after this same last gate.
-3. What you did after these same last two gates.
+3. What you did after these same last two gates, last three gates and last four gates (one estimate each).
 4. Which way you stepped after the last step (same direction, back, or stay).
 
-The last three are counted only from your own run. The guard's choice is fixed before you touch the screen. It does not react to your tap, and the page has no way to show the pick early. The code is about 120 lines in [`src/guard.js`](src/guard.js).
+Everything after the first point is counted only from your own run. The guard's choice is fixed before you touch the screen. It does not react to your tap, and the page has no way to show the pick early. The code is about 120 lines in [`src/guard.js`](src/guard.js).
 
 **Where the starting idea comes from.** From the public data of experiment 2 in Brockbank, E. & Vul, E. (2024), *Repeated rock, paper, scissors play reveals limits in adaptive sequential behavior*, Cognitive Psychology 151, 101654. The authors released the data under CC0 in [their repository](https://github.com/erik-brockbank/rps-bot-manuscript-public). Rock, paper and scissors are not left, middle and right, so the names are thrown away. Only patterns such as "goes back to the one before" are kept. For example, after picking the same gate twice, 57% of moves were a switch. [`data/human-moves.json`](data/human-moves.json) holds the first 40 moves of 178 people and nothing else about them. Half of them (89) are used to learn from, the other half to measure.
 
@@ -55,18 +55,21 @@ The last three are counted only from your own run. The guard's choice is fixed b
 | Always the same gate | 95.8% | 1.7 |
 | Left, middle, right, and again | 97.1% | 1.2 |
 | Back and forth between two gates | 94.6% | 2.2 |
-| "After left goes middle" 80% of the time, otherwise random | 44.3% | 22.3 |
+| "After left goes middle" 80% of the time, otherwise random | 44.2% | 22.3 |
 | Never picks the same gate twice in a row, otherwise random | 49.5% | 20.2 |
-| Real people (held out) | 45.5% ± 1.2 | 21.8 |
-| Truly random | 33.6% ± 0.2 | 26.6 |
+| Real people (held out) | 45.2% ± 1.2 | 21.9 |
+| Truly random | 33.4% ± 0.2 | 26.6 |
 
 The ± is one standard error. Scripted players are 2000 runs each.
+
+**Can you learn a trick?** Not a short one. Until slice 11 you could: the guard looked back two gates only, and repeating left, left, middle, middle, left, middle, left got 34 of 40 every time. With the longer memory that loop scores 9. Of all 9,840 loops up to 8 gates long, the best now gets 16.5 through on average, and of all 265,719 up to 11 long, the best gets about 23, still below pure chance.
 
 What these numbers do not say:
 
 - The real people were playing rock, paper, scissors against another program. Their recorded moves were replayed against this guard, so they could not react to it. Hit rates with visitors at a booth have not been measured.
-- For the held-out people, the starting idea alone reaches 45.0% and the live habits alone 44.1%. Together they reach 45.5%. The live part matters most for players with a strong habit of their own.
-- The choice of these four estimates was made by trying variants on the same study, so the held-out people were not completely unseen during design.
+- For the held-out people, the starting idea alone reaches 45.0% and the live habits alone 44.2%. Together they reach 45.2%, which is no real gain on this data. The live part matters most for players with a strong habit of their own.
+- The estimates were chosen by trying variants on the same study, so the held-out people were not completely unseen during design.
+- The guard is almost the same every time: only ties are random. Someone who has read the code can work out a long sequence that beats it.
 
 **How the habit is chosen.** After the run, [`src/habit.js`](src/habit.js) goes through every simple rule ("went left", "went straight back", "after left then middle went right"...), counts how often it could have happened and how often it did, and takes the one furthest from chance. Because it looks at many rules, a random player will also show something. So there are three levels: a strong habit is "What gave you away" (about 5% of random players and 35% of the held-out people), a weaker one is "Your closest thing to a habit" with "That could be luck", and otherwise "Nothing gave you away".
 

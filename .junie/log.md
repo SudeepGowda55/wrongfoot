@@ -525,3 +525,36 @@ Files after the run:
 ```
 
 Outcome: worked. The no-habit panel is closed up. The extra unlock events are in place; whether Safari on a real touch device plays the first sound was not tested, only headless Chromium was available.
+
+## slice-11-longer-memory
+
+- Started 23 Dec 03:57 IST
+
+```text
+Read .junie/guidelines.md first and follow it. One task, in src/guard.js.
+
+The problem. The live part of the guard remembers what the player did after the same last move and after the same last two moves. That is too short. A player who memorises a loop such as left, left, middle, middle, left, middle, left (0011010, repeated) gets through about 34 of 40 passes every time, while a truly random player gets about 27. So the most predictable player can top the board, and the score is meant to be how unpredictable you are.
+
+The change. Add two more live habits of the same kind as "after the same last two moves": what the player did after the same last three moves, and after the same last four moves. Same counting over the player's own run, same smoothing, multiplied into the scores in the same way, and skipped while the run is too short for them. Do not write two more near-copies of the counting function: one function that takes the length should serve all four lengths. The prior, the "same step" habit, the tie rule, the options (prior, live) and the interface of WF.createGuard stay exactly as they are.
+
+Check it yourself, without adding files to the project: play every repeating loop up to 8 moves long for 40 passes against the shipped file. No loop may average 22 passes through or more. Then run node tools/measure.mjs. The truly random player must still get about 26.6 through, and always the same gate, the sweep and back-and-forth must stay at or below 2.5.
+
+Raise the cache name in sw.js to wrongfoot-v6. Change nothing else. Run node --check on the files you touched. At the end give the full output of tools/measure.mjs and the best loop you found.
+```
+
+- Took 127 s, exit code 0
+- Session: `session-261223-035708-18rb`
+
+Files after the run:
+
+```text
+ M src/guard.js
+ M sw.js
+ src/guard.js | 36 ++++++++++++++++--------------------
+ sw.js        |  2 +-
+ 2 files changed, 17 insertions(+), 21 deletions(-)
+```
+
+Before this run: a review reported that some memorised loops beat the guard. I repeated the test on the committed files: 64 of the 9,840 loops up to 8 moves long got 27 or more through, the best about 34 of 40 (never under 33). In the browser, 0011010 scored 34. I tried memories of 3, 4 and 5 moves on a throwaway copy first; 3 still left one loop at 27, 5 gained little over 4, so the task asks for 4.
+
+Outcome: worked first time. Measured again on Junie's file: the best loop up to 8 moves long averages 16.5 and the best up to 11 long about 23, both under pure chance (26.6). In the browser the same loop now scores 9 at 1280x800, and its mirror versions 9 by keyboard and 9 at 1080x1920 after an offline reload. Random 26.6 as before, held-out people 21.9 (was 21.8). The awkward part: on real people, live habits now add only 0.2 points to the prior (45.2% against 45.0%), less than the half point before.
