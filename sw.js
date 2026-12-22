@@ -1,10 +1,14 @@
-const CACHE_NAME = 'wrongfoot-v1';
+const CACHE_NAME = 'wrongfoot-v2';
 const FILES = [
   './',
   './index.html',
   './site.webmanifest',
   './icon.svg',
-  './src/style.css',
+  './src/base.css',
+  './src/stage.css',
+  './src/end.css',
+  './fonts/bagel-fat-one.woff2',
+  './fonts/lexend.woff2',
   './src/prior.js',
   './src/guard.js',
   './src/game.js',

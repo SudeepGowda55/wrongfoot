@@ -1,0 +1,793 @@
+.gates {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+}
+
+.gate {
+  position: relative;
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.gate--tangerine {
+  --wall: var(--tangerine);
+  --door-tint: var(--tangerine-light);
+  --floor: var(--tangerine-deep);
+  background: var(--wall);
+}
+
+.gate--lilac {
+  --wall: var(--lilac);
+  --door-tint: var(--lilac-light);
+  --floor: var(--lilac-deep);
+  background: var(--wall);
+}
+
+.gate--emerald {
+  --wall: var(--emerald);
+  --door-tint: var(--emerald-light);
+  --floor: var(--emerald-deep);
+  background: var(--wall);
+}
+
+.gate + .gate {
+  border-left: var(--outline) solid var(--ink);
+}
+
+.gate:focus-visible,
+.next-player:focus-visible {
+  outline: var(--outline) solid var(--paper);
+  outline-offset: calc(-1 * var(--outline) - 2px);
+}
+
+.gate::before,
+.gate::after {
+  position: absolute;
+  right: 0;
+  left: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.gate::before {
+  z-index: 2;
+  bottom: 0;
+  height: 20%;
+  background: var(--paper);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.gate::after {
+  z-index: 1;
+  bottom: 0;
+  height: 20%;
+  border-top: var(--outline) solid var(--ink);
+  background: var(--floor);
+}
+
+.gate.is-open::before {
+  opacity: 0.9;
+}
+
+.gate-portal {
+  position: absolute;
+  z-index: 3;
+  bottom: 20%;
+  left: 50%;
+  width: min(86%, 300px);
+  height: min(60vh, 65vw);
+  transform: translateX(-50%);
+  perspective: 700px;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 var(--outline) var(--ink);
+}
+
+.portal--arch {
+  border-radius: 50% 50% 0 0 / 27% 27% 0 0;
+}
+
+.portal--pointed {
+  clip-path: polygon(50% 0, 100% 20%, 100% 100%, 0 100%, 0 20%);
+}
+
+.portal--flat {
+  border-radius: 0;
+}
+
+.door-light {
+  position: absolute;
+  inset: var(--outline) var(--outline) 0;
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+.gate.is-open .door-light {
+  opacity: 1;
+}
+
+.door-leaf {
+  position: absolute;
+  z-index: 1;
+  inset: var(--outline) var(--outline) 0;
+  transform: rotateY(0);
+  transform-origin: left center;
+  backface-visibility: visible;
+  border: var(--outline) solid var(--ink);
+  background: var(--door-tint);
+  transition: transform 190ms cubic-bezier(0.18, 1.22, 0.32, 1), opacity 110ms ease-out;
+}
+
+.gate.is-open .door-leaf {
+  transform: rotateY(-100deg);
+}
+
+.panel--arch {
+  border-radius: 50% 50% 0 0 / 27% 27% 0 0;
+}
+
+.panel--pointed {
+  clip-path: polygon(50% 0, 100% 20%, 100% 100%, 0 100%, 0 20%);
+}
+
+.door-inset {
+  position: absolute;
+  right: 14%;
+  left: 14%;
+  height: 25%;
+  border: var(--outline) solid var(--ink);
+  background: color-mix(in srgb, var(--door-tint) 74%, var(--paper));
+}
+
+.door-inset:first-child {
+  top: 23%;
+}
+
+.door-inset:nth-child(2) {
+  bottom: 10%;
+}
+
+.door-knob {
+  position: absolute;
+  top: 55%;
+  right: 10%;
+  width: clamp(9px, 1.4vw, 16px);
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.gate.is-caught {
+  animation: lane-shake 190ms ease-in-out;
+}
+
+.attract-copy {
+  position: absolute;
+  z-index: 7;
+  top: max(4vh, env(safe-area-inset-top));
+  left: 0;
+  width: 100%;
+  padding: 0 10px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.attract-copy h1 {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin: 0;
+  color: var(--paper);
+  font-family: "Bagel Fat One", sans-serif;
+  font-size: clamp(3rem, 14vw, 11rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  white-space: nowrap;
+  -webkit-text-stroke: var(--outline) var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 5px 6px 0 var(--ink);
+}
+
+.attract-copy h1 span {
+  display: inline-block;
+}
+
+.attract-copy h1 span.is-hopping {
+  animation: title-hop 260ms cubic-bezier(0.2, 1.3, 0.35, 1);
+}
+
+.attract-copy p {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin: 14px 0 0;
+  padding: 8px 12px 10px;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: Lexend, sans-serif;
+  font-size: clamp(22px, 2.66vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.play-hud {
+  position: absolute;
+  z-index: 12;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: max(22px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.hud-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  color: var(--paper);
+  text-shadow: 3px 4px 0 var(--ink);
+}
+
+.through-card {
+  align-items: flex-end;
+}
+
+.timer-reading strong,
+.through-card strong {
+  color: var(--paper);
+  font-family: "Bagel Fat One", sans-serif;
+  font-size: clamp(3.2rem, 7vw, 6rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-stroke: var(--outline) var(--ink);
+  paint-order: stroke fill;
+}
+
+.timer-reading span,
+.through-card span {
+  padding-top: 3px;
+  color: var(--paper);
+  font-family: Lexend, sans-serif;
+  font-size: clamp(14px, 1.4vw, 20px);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.timer-reading strong.is-urgent {
+  animation: timer-pulse 620ms ease-in-out infinite alternate;
+}
+
+#through-count.is-popping {
+  animation: score-pop 210ms cubic-bezier(0.2, 1.4, 0.35, 1);
+}
+
+.timer-track {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 13px;
+  overflow: hidden;
+  border-bottom: var(--outline) solid var(--ink);
+  background: var(--ink);
+}
+
+.timer-track span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(1);
+  transform-origin: left center;
+  background: var(--paper);
+  transition: transform 100ms linear;
+}
+
+.guard {
+  position: absolute;
+  z-index: 10;
+  bottom: calc(20% - min(5.33vh, 5.74vw, 57.4px));
+  left: 50%;
+  width: clamp(90px, min(26vh, 28vw), 280px);
+  transform: translateX(calc(-50% + var(--lane-shift, 0px)));
+  transform-origin: center bottom;
+  transition: transform 155ms cubic-bezier(0.18, 1.24, 0.34, 1), opacity 100ms ease-out;
+  pointer-events: none;
+}
+
+.guard svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.guard-shadow {
+  fill: var(--ink);
+  opacity: 0.35;
+}
+
+.impact-star {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 5px;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.guard.is-blocking .impact-star {
+  animation: impact-burst 280ms ease-out;
+}
+
+.guard-core {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: guard-wait 2.6s ease-in-out infinite;
+}
+
+.guard-body {
+  fill: var(--ink);
+}
+
+.guard-arm,
+.guard-leg > path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 18px;
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+.guard-eye,
+.shoe-shape {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  stroke-width: 5px;
+}
+
+.guard-pupils,
+.guard-eyelid,
+.guard-mouth,
+.shoe-sole,
+.shoe-laces {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5px;
+}
+
+.guard-pupils {
+  fill: var(--ink);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 100ms ease-out;
+}
+
+.guard-eyelid {
+  fill: var(--ink);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: guard-blink 4.1s ease-in-out infinite;
+}
+
+.guard-mouth {
+  stroke: var(--paper);
+  stroke-width: 4px;
+}
+
+.guard.is-blocking .guard-core {
+  animation: guard-land 280ms cubic-bezier(0.18, 1.25, 0.32, 1) both;
+}
+
+.guard.is-blocking .guard-arm-left {
+  transform: rotate(-31deg) translateX(-5px);
+}
+
+.guard.is-blocking .guard-arm-right {
+  transform: rotate(31deg) translateX(5px);
+}
+
+.guard.is-blocking .guard-eyelid {
+  transform: scaleY(1.45);
+  animation: none;
+}
+
+.guard.is-wrong-footed .guard-core {
+  animation: guard-wrong 280ms cubic-bezier(0.18, 1.2, 0.32, 1) both;
+}
+
+.guard.is-wrong-footed .guard-leg-right {
+  transform: translate(10px, -17px) rotate(24deg);
+}
+
+.guard.is-wrong-footed .guard-eyelid {
+  transform: scaleY(0.35);
+  animation: none;
+}
+
+.guard.looks-left .guard-pupils {
+  transform: translateX(-7px);
+}
+
+.guard.looks-right .guard-pupils {
+  transform: translateX(7px);
+}
+
+.runner {
+  position: absolute;
+  z-index: 6;
+  bottom: 8%;
+  left: 50%;
+  width: clamp(34px, 6vw, 72px);
+  opacity: 0;
+  transform: translateX(calc(-50% + var(--lane-shift, 0px))) scale(0.85);
+  transform-origin: center bottom;
+  pointer-events: none;
+}
+
+.runner circle,
+.runner path {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.runner.is-running {
+  animation: runner-through 300ms cubic-bezier(0.25, 0.65, 0.35, 1) forwards;
+}
+
+.runner.is-bouncing {
+  animation: runner-bounce 300ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+.demo-hand {
+  position: absolute;
+  z-index: 5;
+  bottom: 5%;
+  left: 50%;
+  width: clamp(56px, 8vw, 96px);
+  opacity: 0;
+  transform: translateX(calc(-50% + var(--lane-shift, -33.333vw))) translateY(120px) rotate(-12deg);
+  transform-origin: center bottom;
+  transition: transform 180ms cubic-bezier(0.2, 1.15, 0.3, 1), opacity 120ms ease-out;
+  pointer-events: none;
+}
+
+.demo-hand.is-visible {
+  opacity: 1;
+  transform: translateX(calc(-50% + var(--lane-shift, -33.333vw))) translateY(0) rotate(-12deg);
+}
+
+.demo-hand svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.hand-shape {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  stroke-width: 6px;
+}
+
+.hand-lines {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-width: 4px;
+}
+
+.demo-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4px;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.demo-hand.is-tapping .demo-ring {
+  animation: hand-ring 320ms ease-out;
+}
+
+.demo-hand.is-tapping {
+  animation: hand-tap 260ms ease-in-out;
+}
+
+.attract-board {
+  position: absolute;
+  z-index: 12;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  min-height: 64px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px clamp(10px, 2vw, 26px);
+  padding: 8px max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  border-top: var(--outline) solid var(--paper);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  pointer-events: none;
+}
+
+.attract-board-label {
+  color: var(--paper);
+  font-weight: 800;
+}
+
+.ribbon {
+  position: absolute;
+  z-index: 12;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(40, minmax(0, 1fr));
+  gap: clamp(2px, 0.45vw, 6px);
+  padding: 9px max(12px, env(safe-area-inset-right)) max(9px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  border-top: var(--outline) solid var(--paper);
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.game[data-screen="attract"] .ribbon {
+  display: none;
+}
+
+.ribbon-tile {
+  position: relative;
+  height: clamp(15px, 2.7vh, 25px);
+  border: 2px solid var(--paper);
+  border-radius: 7px;
+  background: transparent;
+}
+
+.ribbon-tile.gate-0 {
+  background: var(--tangerine);
+}
+
+.ribbon-tile.gate-1 {
+  background: var(--lilac);
+}
+
+.ribbon-tile.gate-2 {
+  background: var(--emerald);
+}
+
+.ribbon-tile.is-caught {
+  background: var(--paper);
+}
+
+.ribbon-tile.is-caught::before,
+.ribbon-tile.is-caught::after {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.ribbon-tile.is-caught::before {
+  left: 30%;
+}
+
+.ribbon-tile.is-caught::after {
+  right: 30%;
+}
+
+@keyframes lane-shake {
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+@keyframes title-hop {
+  35% { transform: translateY(-12px) rotate(-7deg); }
+  70% { transform: translateY(3px) rotate(4deg); }
+}
+
+@keyframes timer-pulse {
+  to { transform: scale(1.08); }
+}
+
+@keyframes score-pop {
+  45% { transform: scale(1.22) rotate(-4deg); }
+}
+
+@keyframes guard-wait {
+  45% { transform: translateY(-3px) rotate(-1deg); }
+  75% { transform: translateY(1px) rotate(1deg); }
+}
+
+@keyframes guard-blink {
+  0%, 91%, 100% { transform: scaleY(0.55); }
+  94%, 97% { transform: scaleY(1.25); }
+}
+
+@keyframes guard-land {
+  35% { transform: translateY(8px) scale(1.12, 0.82); }
+  72% { transform: translateY(-3px) scale(0.96, 1.04); }
+}
+
+@keyframes guard-wrong {
+  35% { transform: rotate(13deg) translateY(-5px); }
+  70% { transform: rotate(-4deg) translateY(2px); }
+}
+
+@keyframes impact-burst {
+  20% { opacity: 1; transform: scale(1.12) rotate(12deg); }
+  100% { opacity: 0; transform: scale(1.48) rotate(-12deg); }
+}
+
+@keyframes runner-through {
+  0% { opacity: 1; transform: translateX(calc(-50% + var(--lane-shift, 0px))) translateY(0) scale(0.85); }
+  25% { opacity: 1; transform: translateX(calc(-50% + var(--lane-shift, 0px))) translateY(-17vh) scale(0.7); }
+  100% { opacity: 0; transform: translateX(calc(-50% + var(--lane-shift, 0px))) translateY(-62vh) scale(0.3); }
+}
+
+@keyframes runner-bounce {
+  0% { opacity: 1; transform: translateX(calc(-50% + var(--lane-shift, 0px))) translateY(0) scale(0.85); }
+  38% { opacity: 1; transform: translateX(calc(-50% + var(--lane-shift, 0px))) translateY(-35vh) scale(0.64); }
+  58% { opacity: 1; transform: translateX(calc(-50% + var(--lane-shift, 0px))) translateY(-22vh) rotate(45deg) scale(0.72); }
+  100% { opacity: 0; transform: translateX(calc(-50% + var(--lane-shift, 0px))) translateY(7vh) rotate(125deg) scale(0.62); }
+}
+
+@keyframes hand-ring {
+  100% { opacity: 0; transform: scale(2.7); }
+}
+
+@keyframes hand-tap {
+  45% { transform: translateX(calc(-50% + var(--lane-shift, -33.333vw))) translateY(8px) rotate(-12deg) scale(0.94); }
+}
+
+@media (max-width: 560px) {
+  .attract-copy {
+    top: max(4vh, env(safe-area-inset-top));
+  }
+
+  .attract-copy h1 {
+    font-size: clamp(3rem, 14vw, 5rem);
+  }
+
+  .attract-copy p {
+    margin-top: 10px;
+    padding: 8px 10px;
+  }
+
+  .play-hud {
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-left: max(12px, env(safe-area-inset-left));
+  }
+
+  .timer-reading strong,
+  .through-card strong {
+    font-size: clamp(3rem, 13vw, 4.2rem);
+  }
+
+  .timer-reading span,
+  .through-card span {
+    font-size: 14px;
+  }
+
+  .attract-board {
+    min-height: 62px;
+    column-gap: 10px;
+    font-size: 18px;
+  }
+}
+
+@media (max-height: 520px) {
+  .gate-portal {
+    bottom: 20%;
+    height: min(60vh, 62vw);
+  }
+
+  .guard {
+    width: clamp(82px, 13vw, 170px);
+  }
+
+  .attract-copy {
+    top: max(3vh, env(safe-area-inset-top));
+  }
+
+  .attract-copy h1 {
+    font-size: clamp(2.8rem, 13vh, 5rem);
+  }
+
+  .attract-copy p {
+    margin-top: 6px;
+    padding: 5px 10px;
+    font-size: clamp(22px, 3.2vh, 28px);
+  }
+
+  .timer-reading strong,
+  .through-card strong {
+    font-size: clamp(2.6rem, 10vh, 4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate::before,
+  .door-light,
+  .door-leaf,
+  .guard,
+  .guard-pupils,
+  .demo-hand {
+    transition: opacity 120ms ease-out;
+  }
+
+  .gate.is-open .door-leaf {
+    transform: none;
+    opacity: 0.28;
+  }
+
+  .guard {
+    transition: opacity 120ms ease-out;
+  }
+
+  .guard-core,
+  .guard-eyelid,
+  .impact-star,
+  .runner,
+  .demo-ring,
+  .demo-hand.is-tapping,
+  .attract-copy h1 span.is-hopping,
+  .timer-reading strong.is-urgent,
+  #through-count.is-popping,
+  .gate.is-caught {
+    animation: none !important;
+  }
+
+  .timer-track span {
+    transition: transform 100ms linear;
+  }
+
+  .guard.is-blocking .guard-core,
+  .guard.is-wrong-footed .guard-core {
+    animation: none;
+  }
+
+  .guard.is-wrong-footed .guard-core,
+  .guard.is-blocking .guard-core {
+    opacity: 0.72;
+    transition: opacity 120ms ease-out;
+  }
+}

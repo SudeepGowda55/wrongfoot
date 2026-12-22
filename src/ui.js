@@ -18,6 +18,8 @@
   let demoTimer = null;
   let inactivityTimer = null;
   let endTimer = null;
+  let throughPopTimer = null;
+  let renderedThrough = 0;
 
   function makeTiles() {
     Array.from({ length: passes }, () => {
@@ -45,7 +47,22 @@
     const state = run.state;
     throughCount.textContent = String(state.through);
     timerValue.textContent = String(Math.ceil(state.timeLeft));
-    timerBar.style.width = `${(state.timeLeft / seconds) * 100}%`;
+    timerValue.classList.toggle('is-urgent', state.timeLeft <= 10);
+    timerBar.style.transform = `scaleX(${state.timeLeft / seconds})`;
+    if (state.through < renderedThrough) {
+      window.clearTimeout(throughPopTimer);
+      throughCount.classList.remove('is-popping');
+    } else if (state.through > renderedThrough) {
+      window.clearTimeout(throughPopTimer);
+      throughCount.classList.remove('is-popping');
+      void throughCount.getBoundingClientRect();
+      throughCount.classList.add('is-popping');
+      throughPopTimer = window.setTimeout(() => {
+        throughCount.classList.remove('is-popping');
+        throughPopTimer = null;
+      }, 210);
+    }
+    renderedThrough = state.through;
     tiles.forEach((tile, index) => {
       tile.className = 'ribbon-tile';
       tile.firstElementChild.hidden = true;
@@ -108,7 +125,7 @@
   }
 
   function finishPick(demo) {
-    WF.stage.reset();
+    WF.stage.reset({ keepTitle: true });
     inputLocked = false;
     const state = run.tick(performance.now());
     renderRun();
@@ -196,7 +213,12 @@
     WF.stage.reset();
     throughCount.textContent = '0';
     timerValue.textContent = String(seconds);
-    timerBar.style.width = '100%';
+    timerValue.classList.remove('is-urgent');
+    timerBar.style.transform = 'scaleX(1)';
+    window.clearTimeout(throughPopTimer);
+    throughPopTimer = null;
+    throughCount.classList.remove('is-popping');
+    renderedThrough = 0;
     tiles.forEach(tile => {
       tile.className = 'ribbon-tile';
       tile.firstElementChild.hidden = true;

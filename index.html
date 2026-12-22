@@ -7,64 +7,103 @@
   <title>Wrongfoot</title>
   <link rel="manifest" href="site.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/base.css">
+  <link rel="stylesheet" href="src/stage.css">
+  <link rel="stylesheet" href="src/end.css">
 </head>
 <body>
   <main class="game" id="game" data-screen="attract" aria-label="Wrongfoot">
     <div class="gates" aria-label="Three gates">
-      <button class="gate gate--tangerine" type="button" data-gate="0" aria-label="Tangerine gate, round arch">
-        <span class="screen-reader-only">Tangerine gate, round arch</span>
-        <span class="gate-portal portal--arch" aria-hidden="true"><span class="door-panel panel--arch"></span></span>
+      <button class="gate gate--tangerine" type="button" data-gate="0" aria-label="Left gate">
+        <span class="gate-portal portal--arch" aria-hidden="true">
+          <span class="door-light"></span>
+          <span class="door-leaf panel--arch">
+            <span class="door-inset"></span><span class="door-inset"></span><span class="door-knob"></span>
+          </span>
+        </span>
       </button>
-      <button class="gate gate--lilac" type="button" data-gate="1" aria-label="Lilac gate, pointed roof">
-        <span class="screen-reader-only">Lilac gate, pointed roof</span>
-        <span class="gate-portal portal--pointed" aria-hidden="true"><span class="door-panel panel--pointed"></span></span>
+      <button class="gate gate--lilac" type="button" data-gate="1" aria-label="Middle gate">
+        <span class="gate-portal portal--pointed" aria-hidden="true">
+          <span class="door-light"></span>
+          <span class="door-leaf panel--pointed">
+            <span class="door-inset"></span><span class="door-inset"></span><span class="door-knob"></span>
+          </span>
+        </span>
       </button>
-      <button class="gate gate--emerald" type="button" data-gate="2" aria-label="Emerald gate, flat top">
-        <span class="screen-reader-only">Emerald gate, flat top</span>
-        <span class="gate-portal portal--flat" aria-hidden="true"><span class="door-panel panel--flat"></span></span>
+      <button class="gate gate--emerald" type="button" data-gate="2" aria-label="Right gate">
+        <span class="gate-portal portal--flat" aria-hidden="true">
+          <span class="door-light"></span>
+          <span class="door-leaf panel--flat">
+            <span class="door-inset"></span><span class="door-inset"></span><span class="door-knob"></span>
+          </span>
+        </span>
       </button>
     </div>
 
     <section class="attract-copy" id="attract-copy">
-      <h1>Wrongfoot</h1>
+      <h1 aria-label="Wrongfoot"><span>W</span><span>r</span><span>o</span><span>n</span><span>g</span><span>f</span><span>o</span><span>o</span><span>t</span></h1>
       <p>Pick a gate. Don't be predictable.</p>
     </section>
 
     <div class="attract-board" id="attract-board" aria-live="polite"></div>
 
     <section class="play-hud" id="play-hud" aria-label="Run progress" hidden>
-      <div class="hud-card timer-card">
-        <div class="timer-reading"><strong id="timer-value">60</strong><span>seconds</span></div>
-        <div class="timer-track" aria-hidden="true"><span id="timer-bar"></span></div>
+      <div class="timer-reading hud-stat">
+        <strong id="timer-value">60</strong><span>seconds</span>
       </div>
-      <div class="hud-card through-card">
+      <div class="through-card hud-stat">
         <strong id="through-count">0</strong><span>through</span>
       </div>
+      <div class="timer-track" aria-hidden="true"><span id="timer-bar"></span></div>
     </section>
 
     <div class="guard" id="guard" aria-hidden="true">
-      <svg viewBox="0 0 180 250" role="presentation">
-        <path class="guard-ink" d="M59 157h20v60H62l-8-44zm42 0h20l18 57-18 5-23-44z"/>
-        <path class="guard-ink" d="M55 30q0-12 12-12h46q12 0 12 12v130q0 12-12 12H67q-12 0-12-12z"/>
-        <circle class="guard-eye" cx="78" cy="69" r="18"/>
-        <circle class="guard-eye" cx="111" cy="69" r="18"/>
-        <circle class="guard-pupil" cx="82" cy="72" r="6"/>
-        <circle class="guard-pupil" cx="115" cy="72" r="6"/>
-        <ellipse class="guard-shoe" cx="55" cy="226" rx="33" ry="17"/>
-        <ellipse class="guard-shoe" cx="132" cy="226" rx="34" ry="17"/>
+      <svg viewBox="0 0 180 290" role="presentation">
+        <ellipse class="guard-shadow" cx="90" cy="280" rx="67" ry="8"/>
+        <path class="impact-star" d="m90 24 9 20 21-11-7 23 25 3-20 14 17 18-25-3-3 25-14-20-18 18 3-25-25-2 20-15-18-17 26 3z"/>
+        <g class="guard-core">
+          <g class="guard-leg guard-leg-left">
+            <path d="M69 188q-5 24-7 43"/>
+            <g class="guard-shoe">
+              <path class="shoe-shape" d="M62 226q-25-6-35 5-10 12 3 19 17 7 53 2 9-2 6-12-3-10-27-14z"/>
+              <path class="shoe-sole" d="M29 245q20 8 58 2"/>
+              <path class="shoe-laces" d="m47 232 11 8m-14-2 11 8m9-14 10 8"/>
+            </g>
+          </g>
+          <g class="guard-leg guard-leg-right">
+            <path d="M111 188q6 24 10 43"/>
+            <g class="guard-shoe">
+              <path class="shoe-shape" d="M119 226q23-7 34 5 10 11-3 19-17 7-53 2-9-2-6-12 3-10 28-14z"/>
+              <path class="shoe-sole" d="M93 247q21 7 59 0"/>
+              <path class="shoe-laces" d="m108 232 11 8m-7-10 11 8m5-7 10 7"/>
+            </g>
+          </g>
+          <path class="guard-arm guard-arm-left" d="M57 94q-19 18-23 45"/>
+          <path class="guard-arm guard-arm-right" d="M123 94q19 18 23 45"/>
+          <path class="guard-body" d="M56 59q0-18 18-18h32q18 0 18 18l9 23q4 12-3 22l-5 69q-1 16-18 18H73q-17-2-18-18l-5-69q-7-10-3-22z"/>
+          <circle class="guard-eye" cx="77" cy="77" r="18"/>
+          <circle class="guard-eye" cx="113" cy="77" r="18"/>
+          <g class="guard-pupils">
+            <circle cx="80" cy="80" r="7"/>
+            <circle cx="116" cy="80" r="7"/>
+          </g>
+          <path class="guard-eyelid guard-eyelid-left" d="M59 72q18-20 36-2v9H59z"/>
+          <path class="guard-eyelid guard-eyelid-right" d="M95 70q18-18 36 2v9H95z"/>
+          <path class="guard-mouth" d="M78 112q12 10 24 0"/>
+        </g>
       </svg>
     </div>
 
     <svg class="runner" id="runner" viewBox="0 0 70 100" aria-hidden="true">
-      <circle cx="43" cy="14" r="12"/>
-      <path d="m36 31 16 4 5 26-11 3-7-17-7 14-11-5 11-22zM30 61l12 4-9 22-10-4zm16 4 10-5 12 20-9 6zM20 79l-6 10 16 7 4-9zM58 78l-8 9 14 10 6-8z"/>
+      <circle class="runner-head" cx="43" cy="14" r="12"/>
+      <path class="runner-body" d="m36 31 16 4 5 26-11 3-7-17-7 14-11-5 11-22zM30 61l12 4-9 22-10-4zm16 4 10-5 12 20-9 6zM20 79l-6 10 16 7 4-9zM58 78l-8 9 14 10 6-8z"/>
     </svg>
 
     <div class="demo-hand" id="demo-hand" aria-hidden="true">
-      <svg viewBox="0 0 100 120">
-        <path d="M37 106 21 79q-5-9 2-13 7-4 12 4l8 11V25q0-10 9-10t9 10v35l5-8q6-8 13-3l1 1q8-5 14 2l1 2q9-2 12 7l-4 28q-2 17-17 20z"/>
-        <path d="m52 62 1 11m14-13-5 12m19-8-8 11" fill="none" stroke="white" stroke-linecap="round" stroke-width="4"/>
+      <svg viewBox="0 0 120 130">
+        <circle class="demo-ring" cx="65" cy="108" r="10"/>
+        <path class="hand-shape" d="M38 116 21 81q-5-10 3-14 8-4 13 5l8 12V27q0-11 10-11t10 11v35l5-9q6-9 14-3l2 2q8-6 15 2l2 3q9-3 13 7l-4 29q-2 19-19 22z"/>
+        <path class="hand-lines" d="m54 65 1 12m16-14-5 13m20-8-8 12"/>
       </svg>
     </div>
 

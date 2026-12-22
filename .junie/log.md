@@ -182,3 +182,86 @@ Files after the run:
 
 Outcome: works, looks rough. Played: the attract demo runs by itself, a tap starts a run, the letter pad and the board work, no console errors, no outside requests. The three habit levels read honestly. To send back: the end screen leaves half the screen empty on big displays and squashes the ribbon on phones; the demo hand is the same ink as the guard, so it cannot be seen; style.css has grown to 1192 lines of overrides on overrides and needs a clean rewrite.
 
+## slice-5-stage-look
+
+- Started 23 Dec 00:43 IST, cut off at 00:50 from outside (the whole job was paused), so there is no exit code
+- Session: `session-261223-004326-evbh`
+
+```text
+Read .junie/guidelines.md first and follow it. The game works. This task is the look and motion of the ATTRACT and PLAY screens. Rules, scoring, guard, habit, board and timings stay exactly as they are. (The end screen gets its own task after this one; keep it working, do not redesign it now.)
+
+First clean up: src/style.css has 1192 lines of overrides on overrides. Split it into src/base.css (fonts, colours as CSS variables, shared), src/stage.css (attract and play, written fresh, no leftovers) and src/end.css (move the end screen rules here as they are, merged so nothing is overridden twice). Delete src/style.css. Update index.html and sw.js.
+
+Fonts are already in fonts/: bagel-fat-one.woff2 (family "Bagel Fat One", weight 400, for the title, numbers and buttons) and lexend.woff2 (variable, family "Lexend", weights 400-800, for everything else). Load them with @font-face from ../fonts/, font-display block. Add both to sw.js.
+
+The look: a bold flat poster that moves like a toy theatre. Three saturated colour lanes, thick ink outlines (about 5px at 1280 wide, scaling with the screen), chunky shapes, bright light, springy motion. No gradients that look like glass, no blur, no soft drop shadows, no thin grey lines. It must read from 5 metres away.
+
+Colours: tangerine #ff7a1a, lilac #b79bff, emerald #00a86b, ink #16122b, paper #fff8ec. For each lane also a light tint for the door leaf (about #ffc08a, #ddd0ff, #6fe0b0) and a deeper shade for the floor (about #d95c06, #8f6df0, #00804f).
+
+Scene, one continuous stage across the three lanes:
+- Each lane has a wall (lane colour) and a floor (deeper shade) in the bottom 20%, with an ink line between them. The doorway stands on the floor line: round arch, pointed roof, flat top. The door leaf is the light tint with two chunky inset panels and a round ink knob, so the dark guard stands out strongly in front of it. Doors take about 60% of the height on wide screens. On tall phone screens keep doorways from becoming needles: limit their height to about 2.4 times their width and stand them on the floor line, using the space above for the title or the score.
+- Behind an open door is a warm bright light (paper colour), with a light wedge falling on the floor in front of it. The door leaf swings open on its hinge with CSS perspective, quickly, with a small overshoot, and stays inside its own lane.
+- The guard: rebuild the inline SVG as a real character and the star of the show, around 1.6 times as large as now, about 70% of the doorway height, standing on the floor in front of the doors. A heavy slab body with rounded shoulders slightly wider than the hips, two big white eyes with heavy eyelids, two thick arms, two short legs, two huge white shoes with ink soles and laces. Give parts ids or classes so CSS can move them: eyelids, pupils, arms, each leg with its shoe. Its shadow is a flat darker ellipse on the floor.
+  Poses: waiting (knees bent, arms slightly out, eyes looking straight at the player, a small weight shift from foot to foot, a blink now and then); blocking (it lands in the chosen lane, arms and legs spread wide to fill the doorway, eyes narrowed and pleased, a small squash on landing); wrong-footed (it lands in front of the wrong gate, one shoe up in the air, body tilting, eyes wide, looking towards the gate the player used).
+- The runner: the player. A small round-headed paper-white figure with an ink outline, clearly different from the guard. It dashes from the bottom centre into the open doorway, getting smaller as it goes into the light. When caught it bounces off the guard's belly and tumbles back.
+- Caught also gives one short shake of that lane only and an ink starburst behind the guard.
+- The demo hand on the attract screen: paper-white with a thick ink outline, large, coming up from below with a pointing finger, and a ring that spreads where it taps. It must never hide the guard's face.
+- The title "Wrongfoot" on the attract screen: Bagel Fat One, as wide as about 80% of the screen, paper-white with an ink outline and a hard ink offset shadow. Each letter is its own span; when the guard lands in a lane, the letters above that lane hop and tilt as if the floor shook. Under it "Pick a gate. Don't be predictable." in Lexend 700, at least 22px on phones and 34px on 1280 wide, on an ink strip so it is readable across all three colours.
+- During play: at the top left the seconds, at the top right the passes got through, both as big Bagel Fat One numbers in paper-white with an ink outline, with a small label under them ("seconds", "through"). No cards. The time bar is one thick bar across the full top edge that empties. In the last 10 seconds the number pulses. When a pass gets through, the number pops.
+- The ribbon at the bottom sits on an ink bar as now, a little taller, tiles with rounded corners. The best-today bar on the attract screen gets the same ink bar style, full width, with larger text (at least 18px on phones, 26px on 1280 wide).
+
+Speed matters more than decoration: the result must be readable within 120 ms of the tap, animate only transform and opacity, and nothing may delay the next input. The guard must not lean, look or move towards its pick before the player has tapped.
+
+prefers-reduced-motion: no shake, no hops, no bobbing, no overshoot; the guard and doors change position and state with a short fade.
+
+Remove dead code in the files you touch, including the duplicated hidden text inside the gate buttons (aria-label is enough; call them "Left gate", "Middle gate", "Right gate"). Run node --check on all files and list what changed.
+```
+
+Outcome: unfinished, not Junie's fault. It had rewritten index.html and written src/base.css and src/stage.css. src/end.css, the matching JavaScript and sw.js were still missing, so the page was broken at this point.
+
+## slice-5b-finish-stage
+
+- Started 23 Dec 02:04 IST
+
+```text
+Read .junie/guidelines.md first and follow it. A task was cut off half way and left the page broken. Finish it. Do not start over.
+
+What is done: index.html (new doors, guard, runner, hand and title markup), src/base.css (fonts, colours), src/stage.css (attract and play look). Treat src/stage.css and index.html as the contract; correct them only where they are wrong.
+
+What is missing:
+1) src/end.css does not exist but index.html links it. Move the end screen rules from src/style.css into it, merged so nothing is overridden twice, using the colours and fonts from base.css. The end screen gets its own redesign after this, so keep it simple but working. Then delete src/style.css.
+2) src/stage.js and src/ui.js still drive the old markup. stage.css expects: --lane-shift on the guard, the runner and the hand (a length from the centre: gate 0 is -33.333vw, gate 1 is 0px, gate 2 is 33.333vw) instead of style.left; guard classes is-blocking (caught) and is-wrong-footed (not caught) plus looks-left / looks-right towards the gate the player used; runner classes is-running (through) and is-bouncing (caught, off the guard's belly); title letters get is-hopping when the guard lands in their lane on the attract screen (use each letter's real position, not its index); #timer-value gets is-urgent in the last 10 seconds of play; #through-count gets is-popping when a pass gets through; the time bar uses transform scaleX, not width. Remove class names nothing uses any more, such as is-darting and is-catching, from both CSS and JS.
+3) sw.js: replace src/style.css with src/base.css, src/stage.css, src/end.css, add fonts/bagel-fat-one.woff2 and fonts/lexend.woff2, and raise the cache name to wrongfoot-v2. Every listed file must exist, because one missing file makes the whole install fail.
+
+Things to check in the CSS while you are there:
+- The guard is about 70% of the doorway height and stands with its shoes on the floor line of its lane, clearly the biggest figure on the screen, at 1920x1080, 1280x800, 844x390, 390x844 and 360x640. It must not cover the numbers or be cut off.
+- The guard and the doors must never lean, look or move towards the guard's pick before the player has tapped.
+- After a pick the guard dashes to its lane from the middle, and returns to the middle after 300 ms. Input opens again at 300 ms, as now.
+- prefers-reduced-motion: no shake, hop, bob or overshoot; the guard still has to be seen in the lane it picked.
+
+Do not change rules, scoring, guard logic, habits, board or timings. Run node --check on all js files and list what changed.
+```
+
+- Took 392 s, exit code 0
+- Session: `session-261223-020459-1cdl`
+
+Files after the run:
+
+```text
+ M index.html
+ M src/stage.js
+ D src/style.css
+ M src/ui.js
+ M sw.js
+?? src/base.css
+?? src/end.css
+?? src/stage.css
+ index.html    |   97 +++--
+ src/stage.js  |   65 +++-
+ src/style.css | 1193 ---------------------------------------------------------
+ src/ui.js     |   28 +-
+ sw.js         |    8 +-
+ 5 files changed, 154 insertions(+), 1237 deletions(-)
+```
+
+Outcome: worked. Five sizes played headless by touch, no console errors, no outside requests, nothing scrolls. The new stage reads well. To send back: the guard is still too small and its arms fold in when it blocks, the lifted leg comes off the body, the player is a thin white figure that vanishes in the white light and runs up past the door on phones, the light on the floor points the wrong way, the shadow floats, the demo hand hides behind the bottom bar, the instruction strip covers the doors, phones have an empty top half. The end screen is still rough (own task).
