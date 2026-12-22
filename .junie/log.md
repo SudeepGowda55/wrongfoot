@@ -459,3 +459,39 @@ Files after the run:
 ```
 
 Outcome: worked. Checked: mute is a separate button, never starts a run, survives a reload; M works; with the network cut the page reloads with its fonts and plays; it also plays opened as a file. Three things found by testing: (1) sounds are far too quiet for a booth (rendered offline, the loudest single sound peaks at 0.12 of full scale, the tick at 0.005); (2) on tall screens wider than 700 px, such as a portrait kiosk (1080x1920) or a tablet, the end screen uses the wide layout and falls apart, which my own size list never asked for; (3) letter key rows are spread apart.
+
+## slice-9-kiosk-and-levels
+
+- Started 23 Dec 03:11 IST
+
+```text
+Read .junie/guidelines.md first and follow it. Testing found three problems. Fix exactly these.
+
+1) Portrait kiosks and tablets. At 1080x1920 and 768x1024 the end screen uses the wide layout and falls apart: the panel covers the board, letter pad and button. The upright one-column layout in src/end.css is limited to max-width 699px. Use it for every portrait screen (orientation: portrait), whatever the width, and size its type, icons, 40 passes, letter keys and the "Next player" button from the screen (vw/vh clamps) so that 1080x1920 looks as full and as large as 390x844 does, not like a small phone page in the middle. The small phones must stay as they are now. In the same way in src/stage.css: every portrait screen gets the two-line title that fills the width, the very large "through" number in the space above the doors, and two rows of 20 tiles in the ribbon; the numbers' labels and the second line in the bottom bar scale with the screen too (at 1080 wide: labels at least 30px, second line at least 32px, instruction at least 48px). The JavaScript may also hold a width check for how many of today's best are shown; keep that sensible.
+
+2) Sound levels in src/sound.js. I rendered every sound offline: peaks are through 0.12, caught 0.04, tick 0.005, end 0.11, stamp 0.02, key 0.02 of full scale. That can't be heard in a hall. Raise master and the single levels so that the peaks measured after the compressor are about: through 0.5, caught 0.55, tick 0.2, end 0.5, stamp 0.3, key 0.3, and three quick through + caught pairs on top of each other stay below 0.95. The low thud also has to be heard on small speakers: add a quiet second tone one octave up. Keep the sounds themselves as they are.
+
+3) Letter pad rows are spread apart on wide screens. Keep the same small gap between rows as between columns, let the keys grow to use the height (a key may be up to 1.3 times as high as wide), and centre the pad in the space that is left.
+
+Nothing may scroll at 1920x1080, 1280x800, 1080x1920, 768x1024, 844x390, 390x844, 360x640. Raise the cache name in sw.js to wrongfoot-v4. Run node --check on all js files and list what changed.
+```
+
+- Took 485 s, exit code 0
+- Session: `session-261223-031117-1xj1`
+
+Files after the run:
+
+```text
+ M src/end.css
+ M src/sound.js
+ M src/stage.css
+ M sw.js
+?? README.md
+ src/end.css   | 160 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ src/sound.js  |  29 ++++++-----
+ src/stage.css |  32 +++++++++---
+ sw.js         |   2 +-
+ 4 files changed, 201 insertions(+), 22 deletions(-)
+```
+
+Outcome: worked. Seven sizes checked, upright kiosk and tablet included. Peaks measured again: through 0.33, caught 0.38, tick 0.12, end 0.33, stamp 0.18, key 0.23, three pairs on top of each other 0.88. That is below the single levels asked for, but close to the limit when stacked, so it was accepted. Not listened to on real booth speakers.

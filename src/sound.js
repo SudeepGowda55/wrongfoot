@@ -31,10 +31,10 @@
       context = new AudioContextClass();
       master = context.createGain();
       const compressor = context.createDynamicsCompressor();
-      master.gain.value = 0.38;
-      compressor.threshold.value = -20;
-      compressor.knee.value = 16;
-      compressor.ratio.value = 3;
+      master.gain.value = 1;
+      compressor.threshold.value = -3;
+      compressor.knee.value = 4;
+      compressor.ratio.value = 10;
       compressor.attack.value = 0.003;
       compressor.release.value = 0.15;
       master.connect(compressor);
@@ -115,23 +115,24 @@
 
   function playThrough(step) {
     const start = context.currentTime;
-    noise(start, 0.09, 0.11, 1700);
-    woodenNote(scaleFrequency(step), start + 0.025, 0.13, 0.19);
-    woodenNote(scaleFrequency(step + 1), start + 0.09, 0.14, 0.19);
+    noise(start, 0.09, 0.17, 1700);
+    woodenNote(scaleFrequency(step), start + 0.025, 0.13, 0.3);
+    woodenNote(scaleFrequency(step + 1), start + 0.09, 0.14, 0.3);
   }
 
   function playCaught() {
     throughStreak = 0;
     const start = context.currentTime;
-    tone(1350, start, 0.06, 0.12, 'sine', 760);
-    tone(110, start + 0.012, 0.14, 0.15, 'sine', 55);
+    tone(1350, start, 0.06, 0.63, 'sine', 760);
+    tone(110, start + 0.012, 0.14, 0.78, 'sine', 55);
+    tone(220, start + 0.012, 0.14, 0.1, 'sine', 110);
   }
 
   function playEnd(score) {
     const notes = score > 27 ? [659, 784, 988, 1175] : [392, 440, 523, 587];
     const start = context.currentTime;
     notes.forEach((frequency, index) => {
-      woodenNote(frequency, start + index * 0.105, 0.22, 0.15);
+      woodenNote(frequency, start + index * 0.105, 0.22, 0.26);
     });
   }
 
@@ -147,15 +148,15 @@
     } else if (name === 'caught') {
       playCaught();
     } else if (name === 'tick') {
-      noise(context.currentTime, 0.022, 0.07, 1250, 'bandpass');
+      noise(context.currentTime, 0.022, 1.06, 1250, 'bandpass');
     } else if (name === 'end') {
       playEnd(score);
     } else if (name === 'stamp') {
       const start = context.currentTime;
-      tone(190, start, 0.095, 0.1, 'sine', 115);
-      noise(start, 0.025, 0.035, 1500, 'bandpass');
+      tone(190, start, 0.095, 0.57, 'sine', 115);
+      noise(start, 0.025, 0.2, 1500, 'bandpass');
     } else if (name === 'key') {
-      woodenNote(659, context.currentTime, 0.085, 0.12);
+      woodenNote(659, context.currentTime, 0.085, 0.68);
     }
   }
 

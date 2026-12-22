@@ -548,7 +548,7 @@
   100% { transform: translateX(4px); }
 }
 
-@media (max-width: 699px) and (orientation: portrait) {
+@media (orientation: portrait) {
   .finish-screen {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto minmax(0, 1fr) auto;
@@ -737,6 +737,153 @@
   }
 }
 
+@media (min-width: 700px) {
+  .letter-pad {
+    container-type: size;
+    grid-template-rows: repeat(4, max-content);
+    align-content: center;
+    gap: 3px;
+  }
+
+  .letter-key {
+    height: min(calc(18.571cqi - 4px), max(0px, calc(25cqh - 6px)));
+    max-height: none;
+  }
+}
+
+@media (min-width: 700px) and (orientation: portrait) {
+  .finish-screen {
+    gap: clamp(6px, 0.8vh, 18px);
+    padding: max(12px, env(safe-area-inset-top)) max(14px, 1.5vw, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, 1.5vw, env(safe-area-inset-left));
+  }
+
+  .finish-score {
+    min-height: clamp(48px, 10vh, 12rem);
+    gap: clamp(10px, 2vw, 32px);
+  }
+
+  .finish-score strong {
+    font-size: clamp(3.2rem, 10vh, 12rem);
+  }
+
+  .finish-score-copy span {
+    font-size: clamp(1.05rem, 3.5vh, 6rem);
+  }
+
+  .finish-score-copy p {
+    font-size: clamp(0.88rem, 2.2vh, 4rem);
+  }
+
+  .finish-finding {
+    min-height: clamp(126px, 23vh, 32rem);
+    gap: clamp(4px, 0.7vh, 16px);
+    padding: clamp(8px, 1.2vw, 24px);
+    border-radius: clamp(14px, 2vw, 28px);
+  }
+
+  .finish-finding h1 {
+    font-size: clamp(1.25rem, 3.4vh, 5rem);
+  }
+
+  .finding-guard {
+    top: clamp(-160px, -11.7vw, -40px);
+    right: clamp(12px, 3vw, 44px);
+    width: clamp(58px, 16vw, 14rem);
+  }
+
+  .habit-example {
+    min-height: clamp(38px, 8vh, 10rem);
+    gap: clamp(6px, 2vw, 24px);
+  }
+
+  .habit-example.is-long {
+    gap: clamp(4px, 1.5vw, 14px);
+  }
+
+  .habit-example.is-long .gate-icon {
+    width: clamp(28px, 5.6vh, 5rem);
+    height: clamp(34px, 6.7vh, 6rem);
+  }
+
+  .habit-example.is-long .habit-arrow {
+    width: clamp(16px, 3.8vh, 3rem);
+    height: clamp(22px, 5vh, 4rem);
+  }
+
+  .habit-example .gate-icon {
+    width: clamp(32px, 6.7vh, 6rem);
+    height: clamp(38px, 8vh, 7rem);
+  }
+
+  .habit-arrow {
+    width: clamp(18px, 4.5vh, 3rem);
+    height: clamp(24px, 6vh, 4rem);
+  }
+
+  #habit-sentence,
+  .habit-caught,
+  .habit-caution {
+    font-size: clamp(14px, 2vh, 3rem);
+  }
+
+  .habit-caught,
+  .habit-caution {
+    font-size: clamp(14px, 1.8vh, 2.5rem);
+  }
+
+  .finish-ribbon {
+    height: clamp(56px, 9vh, 12rem);
+    gap: clamp(2px, 0.18vw, 4px);
+    padding: clamp(3px, 0.55vw, 20px);
+    border-radius: clamp(8px, 1vw, 20px);
+  }
+
+  .board-panel {
+    gap: clamp(4px, 0.5vw, 12px);
+    padding: clamp(5px, 0.75vw, 18px);
+    border-radius: clamp(10px, 1vw, 20px);
+  }
+
+  .board-title {
+    font-size: clamp(1.15rem, 3.1vh, 4rem);
+  }
+
+  .board-clear-confirm {
+    gap: clamp(5px, 0.8vw, 16px);
+    font-size: clamp(14px, 1.4vw, 2rem);
+  }
+
+  .board-row {
+    gap: clamp(3px, 0.4vw, 10px);
+    padding: 0 clamp(5px, 0.7vw, 12px);
+    font-size: clamp(14px, 2vh, 2.5rem);
+  }
+
+  .board-empty {
+    font-size: clamp(14px, 2.2vh, 2.5rem);
+  }
+
+  .initials-entry {
+    gap: clamp(3px, 0.4vh, 8px);
+  }
+
+  .initials-hint {
+    font-size: clamp(14px, 2vh, 2.4rem);
+  }
+
+  .initial-box {
+    width: clamp(40px, 5vw, 6rem);
+    height: clamp(36px, 5vh, 6rem);
+    font-size: clamp(1.2rem, 3vh, 3rem);
+  }
+
+  .next-player {
+    min-height: clamp(56px, 7vh, 10rem);
+    padding: clamp(6px, 0.7vw, 18px) clamp(12px, 1.1vw, 24px);
+    font-size: clamp(1.35rem, 4vh, 5rem);
+  }
+}
+
 @media (max-height: 479px) {
   .letter-pad {
     grid-template-columns: repeat(9, minmax(0, 1fr));
@@ -757,6 +904,17 @@
     top: clamp(-20px, -3vw, -12px);
     right: 10px;
     width: clamp(52px, 8vw, 72px);
+  }
+}
+
+@media (min-width: 700px) and (max-height: 479px) {
+  .letter-pad {
+    grid-template-rows: repeat(3, max-content);
+  }
+
+  .letter-key {
+    height: min(calc(14.444cqi - 4px), max(0px, calc(33.333cqh - 6px)));
+    max-height: none;
   }
 }
 
