@@ -42,3 +42,45 @@ Files after the run:
 
 Outcome: worked first time. Played headless with Playwright at 1280x800 and 390x844 by touch: 40 passes, end screen, next player, no console errors, no outside requests. Seen and left for the look pass: the ink guard is hard to see against the ink doors, and the ribbon is faint.
 
+## slice-2-learning-guard
+
+- Started 23 Dec 00:01 IST, took 446 s, exit code 0
+- Session: `session-261223-000155-15k3`
+
+```text
+Read .junie/guidelines.md first and follow it. The game already plays end to end with a random guard. Now make the guard learn. Keep the interface choose() / learn(move) the same so game.js does not change.
+
+1) tools/learn-prior.mjs (Node, no dependencies). Reads data/human-moves.json ("moves" is an array of 40-character strings of 0, 1, 2, one per person). Uses only the people at even array positions (0, 2, 4...); the others are held out for measuring. It writes src/prior.js, which sets WF.prior.
+The data is rock, paper, scissors and our game is three gates, so the names of the options must not matter. So the prior is label-free: for each move, take the previous k moves (k = 1, 2 and 3), rename them newest first in order of first appearance (the newest move is "a", the next different one going back is "b", then "c"), and write that as a key, newest first. Example: the previous moves were left, right, left (oldest to newest): the newest is left = a, before it right = b, before it left = a, so the key is "aba". Then count which renamed option came next: a, b, or c. If the next move is an option not seen in those k moves, it counts as the next unused letter. For the key "a" (k = 1) and "aa", "aaa", only a and "b" (meaning: either of the two others) are possible.
+Output shape: WF.prior = { "a": [counts for a, b, c], "ab": [...], ... } with a short header comment saying the file is generated, by which command, from which data (paper and CC0 licence), and how many people.
+
+2) src/guard.js: WF.createGuard(random = Math.random). It scores each gate by multiplying together:
+ - the prior: take the longest key available (up to 3 previous moves) for the player's moves so far, and turn its counts into a probability per gate. When options are lumped together (nothing or not all letters seen yet), split that share evenly among the unseen gates. At the very first pass there is no prior.
+ - three live habits counted only from this run, each a count table with +1 smoothing (count + 1) / (total + 3), and a habit that has never been seen before multiplies by 1: (a) what the player did after the same last gate, (b) what they did after the same last two gates in order, (c) the step pattern: with step = (new gate - old gate) mod 3, which step they took after the same previous step.
+ The guard picks the gate with the highest score; exact ties are broken with random(). Keep it readable: a small function per idea.
+
+3) tools/measure.mjs (Node, no dependencies): measures the real shipped files, not a copy. It imports ../src/prior.js and ../src/guard.js and plays 40 passes against the guard for each player below, using a small seeded random generator so that results repeat exactly. Print a table: player, runs, guard hit rate %, standard error, average passes through of 40.
+ Scripted players, 2000 runs each: always the same gate; sweep left-middle-right; strict back-and-forth between two gates; "after left goes middle 80% of the time, otherwise random"; "never repeats a gate, otherwise random"; truly random.
+ Real people: the held-out people from data/human-moves.json (odd positions), played once each with 20 different tie-break seeds and averaged per person before the standard error is taken.
+ For the held-out people and the random player also show two ablations: prior only, and live habits only. Let createGuard accept a second argument { prior = WF.prior, live = true } for this.
+
+4) Add src/prior.js to index.html before guard.js.
+
+Run both tools, run node --check on all files, and report the table exactly as printed.
+```
+
+Files after the run:
+
+```text
+ M index.html
+ M src/guard.js
+?? src/prior.js
+?? tools/learn-prior.mjs
+?? tools/measure.mjs
+ index.html   |   1 +
+ src/guard.js | 120 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 118 insertions(+), 3 deletions(-)
+```
+
+Outcome: worked first time. I read guard.js, learn-prior.mjs and measure.mjs line by line against the task and found no errors; the numbers are close to an independent rough simulation made before the build. Honest reading of the table: on the held-out people the prior alone (45.0%) does almost as well as prior plus live habits (45.5%); the live habits are what catch a player with a personal pattern.
+
