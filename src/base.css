@@ -27,6 +27,7 @@
   --emerald-deep: #00804f;
   --ink: #16122b;
   --paper: #fff8ec;
+  --player: #ff2e74;
   --outline: clamp(3px, 0.39vw, 5px);
   font-family: Lexend, sans-serif;
   font-synthesis: none;
@@ -66,6 +67,9 @@ button {
 }
 
 .game {
+  --door-w: min(28.66vw, 300px);
+  --door-half-w: min(14.33vw, 150px);
+  --door-h: min(60vh, calc(var(--door-w) * 2.6), 68.3vw);
   position: relative;
   width: 100vw;
   height: 100vh;

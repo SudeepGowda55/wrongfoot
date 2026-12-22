@@ -265,3 +265,51 @@ Files after the run:
 ```
 
 Outcome: worked. Five sizes played headless by touch, no console errors, no outside requests, nothing scrolls. The new stage reads well. To send back: the guard is still too small and its arms fold in when it blocks, the lifted leg comes off the body, the player is a thin white figure that vanishes in the white light and runs up past the door on phones, the light on the floor points the wrong way, the shadow floats, the demo hand hides behind the bottom bar, the instruction strip covers the doors, phones have an empty top half. The end screen is still rough (own task).
+
+## slice-6-stage-fixes
+
+- Started 23 Dec 02:15 IST
+
+```text
+Read .junie/guidelines.md first and follow it. The new stage looks good. I played it on five screen sizes; these are the things that are wrong, all on the attract and play screens (index.html, src/stage.css, src/stage.js, src/ui.js, src/base.css). Do not touch rules, guard logic, habits, board or timings, and leave the end screen alone.
+
+Make one shared size for the scene: a CSS variable --door-h on .game (doorway height) and --door-w (doorway width), and size the guard, runner, runner path and hand from those, instead of separate vh/vw numbers, so everything stays in proportion on every screen.
+
+1) Guard too small: it is about 55% of the doorway height. Make it 78% of --door-h on every size; it is allowed to be wider than the doorway but not wider than its lane.
+2) Blocking pose: the arms fold in and vanish behind the body. They must spread OUT and up to both sides, hands reaching the door frame, legs wide apart, like a goalkeeper. Easiest is to draw the pose: separate arm paths for blocking that are shown only in that pose.
+3) Wrong-footed pose: the lifted leg comes off the body and leaves a loose stump. Rotate the whole leg with its shoe as one group around the hip so that it stays joined, shoe kicked out to the side and up, body tilting the other way, arms thrown up, eyes wide open with small pupils, mouth a small round "o" instead of the smile. That face must be clearly different from the pleased blocking face.
+4) The guard's floor shadow hangs below the shoes so it seems to float. Put the shadow directly under the soles, touching them.
+5) The player: it is a thin white stick figure and it disappears in the white light. Redraw it as a chunky little figure (big round head, short round body, two short legs, two arms) filled with a new colour, hot pink #ff2e74 (add --player to base.css), with a thick ink outline, about 38% of --door-h tall at the start. Pink means "you" everywhere: the demo hand is pink too, and the ring where it taps.
+   Its path must follow the door: from the bottom centre of the picked lane to the floor line, then into the doorway getting smaller, ending at about 45% of its size inside the lower half of the doorway. Never above the doorway. When caught, it hits the guard's belly and tumbles back down and off the bottom, in front of the guard, never above it.
+6) The light on the floor is a triangle pointing at the door. It must be a trapezoid that starts exactly as wide as the doorway at the floor line and gets wider towards the player.
+7) The opened door leaf is not visible at all because it turns past 90 degrees. Let it stop open at about 65 degrees, hinged on the left, so its tinted face with the panels is seen narrow and slanted, with the bright light beside it.
+8) Attract screen: the ink strip with "Pick a gate. Don't be predictable." covers the doors. Move that sentence into the ink bar at the bottom, as the big line (Lexend 800, at least 20px on phones, 38px at 1280 wide, on one line at 390 px and wider), with today's best or "Be the first on today's board" as the smaller second line below it in light lilac. The title may overlap the top of the doors but must not cover the guard's face.
+9) Demo hand: it hides behind the bottom bar. Make it larger (about 45% of --door-h), its fingertip taps the lower part of the door, fully visible above the bar, drawn above the guard but never over its face.
+10) Phones held upright: the top half is empty. Give the doors all the width they can have and up to 2.6 times their width in height, and use the space above: on the attract screen the title on two lines, "Wrong" and "foot", as wide as the screen allows; during play the number of passes got through is a very large number (about 30vw) centred in that space with "through" under it, seconds at the top left as now.
+11) The ribbon of 40 tiles is too thin on phones: below 700 px wide, use two rows of 20 square tiles.
+
+Screens to think through: 1920x1080, 1280x800, 390x844, 360x640, 844x390. Nothing may scroll, be cut off or overlap the numbers. Keep prefers-reduced-motion working: poses change without movement, and the runner is shown standing in the doorway or at the guard's feet for the 300 ms.
+
+Remove rules that nothing uses any more. Run node --check on all js files and list what changed.
+```
+
+- Took 561 s, exit code 0
+- Session: `session-261223-021515-ggdq`
+
+Files after the run:
+
+```text
+ M index.html
+ M src/base.css
+ M src/stage.css
+ M src/stage.js
+ M src/ui.js
+ index.html    |  32 ++++--
+ src/base.css  |   4 +
+ src/stage.css | 311 +++++++++++++++++++++++++++++++++++++++-------------------
+ src/stage.js  |   2 +-
+ src/ui.js     |  13 +--
+ 5 files changed, 245 insertions(+), 117 deletions(-)
+```
+
+Outcome: worked first time, all eleven points visible in the screenshots on five sizes. This is the look of the game. Small things left for the polish run: a caught player covers the guard's face, and the second line in the bottom bar is too small.

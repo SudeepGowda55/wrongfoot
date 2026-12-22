@@ -6,6 +6,7 @@
   const finishScreen = document.getElementById('finish-screen');
   const ribbon = document.getElementById('ribbon');
   const attractBoard = document.getElementById('attract-board');
+  const attractBoardStatus = document.getElementById('attract-board-status');
   const timerValue = document.getElementById('timer-value');
   const timerBar = document.getElementById('timer-bar');
   const throughCount = document.getElementById('through-count');
@@ -25,10 +26,6 @@
     Array.from({ length: passes }, () => {
       const tile = document.createElement('span');
       tile.className = 'ribbon-tile';
-      const icon = document.createElement('span');
-      icon.className = 'ribbon-gate-icon';
-      icon.hidden = true;
-      tile.append(icon);
       ribbon.append(tile);
     });
   }
@@ -65,7 +62,6 @@
     renderedThrough = state.through;
     tiles.forEach((tile, index) => {
       tile.className = 'ribbon-tile';
-      tile.firstElementChild.hidden = true;
       if (index >= state.moves.length) return;
       if (state.moves[index] === state.picks[index]) tile.classList.add('is-caught');
       else tile.classList.add(`gate-${state.moves[index]}`);
@@ -74,15 +70,15 @@
 
   function renderAttractBoard() {
     const rows = WF.board.today().slice(0, 5);
-    attractBoard.replaceChildren();
+    attractBoardStatus.replaceChildren();
     if (rows.length === 0) {
-      attractBoard.textContent = "Be the first on today's board";
+      attractBoardStatus.textContent = "Be the first on today's board";
       return;
     }
     const label = document.createElement('span');
     label.className = 'attract-board-label';
     label.textContent = "Today's best";
-    attractBoard.append(label, ...rows.map(row => {
+    attractBoardStatus.append(label, ...rows.map(row => {
       const item = document.createElement('span');
       item.className = 'attract-board-row';
       item.textContent = `${row.initials} ${row.score}`;
@@ -221,7 +217,6 @@
     renderedThrough = 0;
     tiles.forEach(tile => {
       tile.className = 'ribbon-tile';
-      tile.firstElementChild.hidden = true;
     });
     startDemo();
   }

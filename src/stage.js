@@ -4,7 +4,7 @@
   const runner = document.getElementById('runner');
   const hand = document.getElementById('demo-hand');
   const game = document.getElementById('game');
-  const titleLetters = Array.from(document.querySelectorAll('.attract-copy h1 span'));
+  const titleLetters = Array.from(document.querySelectorAll('.title-letter'));
   const laneShifts = ['-33.333vw', '0px', '33.333vw'];
   let animationTimer = null;
   let titleTimer = null;
