@@ -29,7 +29,7 @@ Two files kept this steady. [`.junie/guidelines.md`](.junie/guidelines.md) holds
 | 8. Sound and mute, plus the two leftovers | 367 s | Worked, far too quiet |
 | 9. Upright kiosks and sound levels | 485 s | Worked |
 
-That is about 75 minutes of Junie's time in 11 runs.
+That is about 80 minutes of Junie's time in 11 runs.
 
 ## Key challenges
 
