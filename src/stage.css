@@ -321,6 +321,7 @@
   stroke-width: 5px;
   opacity: 0;
   transform-box: fill-box;
+  transform: scale(1.6);
   transform-origin: center;
 }
 
@@ -501,7 +502,7 @@
 .runner {
   position: absolute;
   z-index: 11;
-  bottom: 20%;
+  bottom: calc(20% - var(--door-h) * 0.2);
   left: 50%;
   width: calc(var(--door-h) * 0.3455);
   height: calc(var(--door-h) * 0.38);
@@ -633,13 +634,14 @@
 
 .attract-board-status {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: center;
-  gap: 2px 12px;
+  gap: 2px clamp(6px, 1vw, 12px);
   color: var(--lilac-light);
-  font-size: 13px;
+  font-size: clamp(16px, 1.875vw, 24px);
   font-weight: 600;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .attract-board-label {
@@ -751,8 +753,8 @@
 }
 
 @keyframes impact-burst {
-  20% { opacity: 1; transform: scale(1.12) rotate(12deg); }
-  100% { opacity: 0; transform: scale(1.48) rotate(-12deg); }
+  20% { opacity: 1; transform: scale(1.8) rotate(12deg); }
+  100% { opacity: 0; transform: scale(2.1) rotate(-12deg); }
 }
 
 @keyframes runner-through {
@@ -763,8 +765,8 @@
 
 @keyframes runner-bounce {
   0% { opacity: 1; transform: translateX(calc(-50% + var(--lane-shift, 0px))); }
-  38% { opacity: 1; transform: translateX(calc(-50% + var(--lane-shift, 0px))) translateY(calc(var(--door-h) * -0.15)); }
-  58% { opacity: 1; transform: translateX(calc(-50% + var(--lane-shift, 0px))) translateY(calc(var(--door-h) * -0.1)) rotate(45deg) scale(0.9); }
+  38% { opacity: 1; transform: translateX(calc(-50% + var(--lane-shift, 0px))) translateY(calc(var(--door-h) * -0.05)); }
+  58% { opacity: 1; transform: translateX(calc(-50% + var(--lane-shift, 0px))) translateY(calc(var(--door-h) * -0.03)) rotate(45deg) scale(0.9); }
   100% { opacity: 0; transform: translateX(calc(-50% + var(--lane-shift, 0px))) translateY(calc(var(--door-h) * 1.2)) rotate(110deg) scale(0.72); }
 }
 
@@ -899,7 +901,7 @@
   }
 
   .runner.is-bouncing {
-    bottom: 20%;
+    bottom: calc(20% - var(--door-h) * 0.2);
     opacity: 1;
     transform: translateX(calc(-50% + var(--lane-shift, 0px)));
   }

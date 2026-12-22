@@ -17,14 +17,39 @@
   const pad = document.getElementById('letter-pad');
   const clearConfirm = document.getElementById('board-clear-confirm');
   const gateNames = ['left', 'middle', 'right'];
+  const gateShapes = [
+    { color: '#ff7a1a', path: 'M12 114V50a38 38 0 0 1 76 0v64z' },
+    { color: '#b79bff', path: 'M12 114V39L50 10l38 29v75z' },
+    { color: '#00a86b', path: 'M12 12h76v102H12z' }
+  ];
   let initials = '';
   let score = 0;
   let highlightIndex = -1;
   let holdTimer = null;
   let scoreFrame = 0;
+  let dimTimer = null;
 
   function reducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function createGateIcon(gate, ribbon = false) {
+    const shapeData = gateShapes[gate];
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('class', `gate-icon gate-icon--${gate}${ribbon ? ' ribbon-gate-icon' : ''}`);
+    icon.setAttribute('viewBox', '0 0 100 120');
+    icon.setAttribute('aria-hidden', 'true');
+    const shape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    shape.setAttribute('class', 'gate-icon-shape');
+    shape.setAttribute('d', shapeData.path);
+    shape.setAttribute('fill', shapeData.color);
+    const knob = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    knob.setAttribute('class', 'gate-icon-knob');
+    knob.setAttribute('cx', '73');
+    knob.setAttribute('cy', '67');
+    knob.setAttribute('r', '4');
+    icon.append(shape, knob);
+    return icon;
   }
 
   function countScore(target) {
@@ -48,8 +73,8 @@
     Array.from({ length: passes }, () => {
       const tile = document.createElement('span');
       tile.className = 'ribbon-tile end-ribbon-tile';
-      const icon = document.createElement('span');
-      icon.className = 'ribbon-gate-icon';
+      const icon = createGateIcon(0, true);
+      icon.setAttribute('hidden', '');
       tile.append(icon);
       finishTiles.append(tile);
     });
@@ -70,6 +95,7 @@
 
   function renderHabit(habit, state) {
     habitExample.replaceChildren();
+    habitExample.classList.remove('is-long');
     habitCaught.hidden = true;
     habitCaution.hidden = true;
     finishFinding.classList.toggle('no-habit', !habit);
@@ -80,7 +106,9 @@
     }
 
     finishHeading.textContent = habit.clear ? 'What gave you away' : 'Your closest thing to a habit';
-    exampleSequence(habit).forEach((gate, index) => {
+    const sequence = exampleSequence(habit);
+    habitExample.classList.toggle('is-long', sequence.length > 3);
+    sequence.forEach((gate, index) => {
       if (index > 0) {
         const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         arrow.setAttribute('class', 'habit-arrow');
@@ -91,8 +119,7 @@
         arrow.append(line);
         habitExample.append(arrow);
       }
-      const icon = document.createElement('span');
-      icon.className = `gate-icon gate-icon--${gate}`;
+      const icon = createGateIcon(gate);
       if (!reducedMotion()) {
         icon.classList.add('is-stamping');
         icon.style.setProperty('--stamp-delay', `${890 + index * 45}ms`);
@@ -119,19 +146,23 @@
   }
 
   function renderRibbon(state, habit) {
+    window.clearTimeout(dimTimer);
+    dimTimer = null;
     const positions = new Set(habit ? habit.positions : []);
     const positionOrder = new Map(Array.from(positions).sort((left, right) => left - right)
       .map((position, index) => [position, index]));
     const positionCount = positionOrder.size;
+    const dimmedTiles = [];
     Array.from(finishTiles.children).forEach((tile, index) => {
-      const icon = tile.firstElementChild;
       tile.className = 'ribbon-tile end-ribbon-tile';
       tile.style.removeProperty('--habit-delay');
       tile.style.setProperty('--tile-index', String(index));
       if (!reducedMotion()) tile.classList.add('is-animating');
-      icon.hidden = index >= state.moves.length;
-      if (index >= state.moves.length) return;
-      icon.className = `ribbon-gate-icon gate-icon gate-icon--${state.moves[index]}`;
+      if (index >= state.moves.length) {
+        tile.firstElementChild.setAttribute('hidden', '');
+        return;
+      }
+      tile.replaceChildren(createGateIcon(state.moves[index], true));
       if (state.moves[index] === state.picks[index]) tile.classList.add('is-caught');
       if (habit) {
         if (positions.has(index)) {
@@ -140,10 +171,18 @@
           const delay = positionCount < 2 ? 890 : 890 + (rank / (positionCount - 1)) * 60;
           tile.style.setProperty('--habit-delay', `${delay}ms`);
         } else {
-          tile.classList.add('is-dimmed');
+          dimmedTiles.push(tile);
         }
       }
     });
+    if (reducedMotion()) {
+      dimmedTiles.forEach(tile => tile.classList.add('is-dimmed'));
+    } else if (dimmedTiles.length > 0) {
+      dimTimer = window.setTimeout(() => {
+        dimmedTiles.forEach(tile => tile.classList.add('is-dimmed'));
+        dimTimer = null;
+      }, 900);
+    }
   }
 
   function renderBoard() {
@@ -175,6 +214,7 @@
     for (let index = 0; index < 3; index += 1) {
       const box = document.createElement('span');
       box.className = 'initial-box';
+      box.classList.toggle('is-next', index === initials.length && initials.length < 3);
       box.textContent = initials[index] || '';
       boxes.append(box);
     }

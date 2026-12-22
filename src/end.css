@@ -51,11 +51,13 @@
 }
 
 .finish-score-copy p {
-  max-width: 13em;
+  max-width: none;
   margin: 0;
   font-size: clamp(0.9rem, 2.4vh, 1.6rem);
   font-weight: 700;
   line-height: 1.12;
+  text-wrap: balance;
+  white-space: nowrap;
 }
 
 .finish-finding {
@@ -64,44 +66,54 @@
   min-height: 0;
   justify-items: center;
   align-content: center;
-  gap: clamp(8px, 1.7vh, 20px);
+  gap: clamp(8px, 1.35vh, 18px);
   padding: clamp(14px, 2.3vh, 26px) clamp(14px, 2vw, 32px);
   border: var(--outline) solid var(--ink);
   border-radius: clamp(14px, 2vw, 28px);
-  background: var(--lilac);
+  background: var(--lilac-light);
 }
 
 .finish-finding.no-habit {
-  background: var(--emerald);
+  background: var(--emerald-light);
 }
 
 .finish-finding h1 {
   margin: 0;
   font-family: "Bagel Fat One", sans-serif;
-  font-size: clamp(1.75rem, 5.5vh, 4.8rem);
+  font-size: clamp(1.75rem, 7vh, 5.5rem);
   font-weight: 400;
   line-height: 1;
+  text-wrap: balance;
 }
 
 .finding-guard {
   position: absolute;
-  top: clamp(-25px, -3vh, -12px);
+  z-index: 2;
+  top: clamp(-152px, -11.7vw, -40px);
   right: clamp(18px, 3vw, 44px);
-  width: clamp(58px, 8vw, 112px);
+  width: clamp(100px, 16vw, 220px);
   overflow: visible;
 }
 
 .finding-guard-head {
-  fill: var(--paper);
+  fill: var(--ink);
+}
+
+.finding-guard-arm {
+  fill: none;
   stroke: var(--ink);
-  stroke-linejoin: round;
-  stroke-width: 4px;
+  stroke-linecap: round;
+  stroke-width: 14px;
+}
+
+.finding-guard-hand {
+  fill: var(--ink);
 }
 
 .guard-eyes-open ellipse {
   fill: var(--paper);
   stroke: var(--ink);
-  stroke-width: 2.5px;
+  stroke-width: 4px;
 }
 
 .finding-guard .guard-pupil {
@@ -113,7 +125,22 @@
   fill: none;
   stroke: var(--ink);
   stroke-linecap: round;
-  stroke-width: 3px;
+  stroke-width: 5px;
+}
+
+.finding-guard .guard-eyes-closed {
+  stroke: var(--paper);
+}
+
+.finding-guard-lid {
+  fill: var(--ink);
+}
+
+.finding-guard-mouth {
+  fill: none;
+  stroke: var(--paper);
+  stroke-linecap: round;
+  stroke-width: 4px;
 }
 
 .no-habit .guard-eyes-open {
@@ -126,40 +153,43 @@
 
 .habit-example {
   display: flex;
-  min-height: clamp(76px, 15vh, 170px);
+  min-height: 24vh;
   align-items: center;
   justify-content: center;
-  gap: clamp(10px, 1.6vw, 24px);
+  gap: clamp(4px, 0.55vw, 10px);
+}
+
+.habit-example.is-long .gate-icon {
+  width: clamp(34px, 14.2vh, 154px);
+  height: 17vh;
+}
+
+.habit-example.is-long .habit-arrow {
+  width: clamp(24px, 7.5vh, 81px);
+  height: 17vh;
 }
 
 .gate-icon {
-  position: relative;
-  display: inline-block;
-  width: clamp(42px, 8vh, 86px);
-  height: clamp(52px, 15vh, 156px);
+  display: block;
+  width: clamp(42px, 20vh, 216px);
+  height: 24vh;
   flex: 0 0 auto;
-  border: clamp(3px, 0.55vh, 6px) solid var(--ink);
-  background: var(--gate-color);
-  box-shadow: inset 0 0 0 clamp(3px, 0.5vh, 5px) var(--paper);
+  overflow: visible;
 }
 
-.gate-icon--0 {
-  --gate-color: var(--tangerine);
-  border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+.gate-icon-shape {
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  stroke-width: 8px;
 }
 
-.gate-icon--1 {
-  --gate-color: var(--lilac-deep);
-  clip-path: polygon(50% 0, 100% 20%, 100% 100%, 0 100%, 0 20%);
-}
-
-.gate-icon--2 {
-  --gate-color: var(--emerald-deep);
+.gate-icon-knob {
+  fill: var(--ink);
 }
 
 .habit-arrow {
-  width: clamp(24px, 5vw, 72px);
-  height: clamp(18px, 4vh, 42px);
+  width: clamp(28px, 12vh, 130px);
+  height: 24vh;
   flex: 0 1 auto;
 }
 
@@ -176,14 +206,15 @@
 .habit-caution {
   max-width: 95%;
   margin: 0;
-  font-size: clamp(1rem, 3.4vh, 2.4rem);
+  font-size: clamp(1rem, 4.2vh, 3rem);
   font-weight: 800;
   line-height: 1.12;
+  text-wrap: balance;
 }
 
 .habit-caught,
 .habit-caution {
-  font-size: clamp(0.9rem, 2.4vh, 1.7rem);
+  font-size: clamp(0.9rem, 3vh, 2.2rem);
 }
 
 .finish-ribbon {
@@ -220,11 +251,10 @@
 }
 
 .end-ribbon-tile .ribbon-gate-icon {
-  width: 72%;
-  height: 75%;
-  max-height: 54px;
-  border-width: clamp(1px, 0.16vw, 3px);
-  box-shadow: inset 0 0 0 1px var(--paper);
+  width: 85%;
+  height: auto;
+  max-height: 85%;
+  max-width: 85%;
 }
 
 .end-ribbon-tile.is-caught::before,
@@ -266,6 +296,7 @@
 .end-ribbon-tile.is-habit .ribbon-gate-icon {
   animation: ribbon-jump 180ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
   animation-delay: var(--habit-delay, 600ms);
+  transform: translateY(-12%) scale(1.25);
 }
 
 .habit-example .gate-icon.is-stamping {
@@ -338,6 +369,7 @@
   display: grid;
   flex: 1 1 auto;
   min-height: 0;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
   grid-auto-rows: minmax(0, 1fr);
   gap: clamp(3px, 0.45vh, 6px);
   margin: 0;
@@ -368,7 +400,8 @@
 }
 
 .board-rank {
-  opacity: 0.65;
+  color: var(--ink);
+  opacity: 1;
 }
 
 .board-initials {
@@ -413,8 +446,8 @@
 
 .initial-box {
   display: grid;
-  width: clamp(36px, 5vw, 56px);
-  height: clamp(32px, 5vh, 48px);
+  width: clamp(44px, 5vw, 64px);
+  height: clamp(40px, 6vh, 56px);
   place-items: center;
   border: 2px solid var(--ink);
   border-radius: 7px;
@@ -424,13 +457,18 @@
   font-weight: 900;
 }
 
+.initial-box.is-next {
+  border-bottom: 5px solid var(--player);
+}
+
 .letter-pad {
   display: grid;
   width: 100%;
   min-height: 0;
   flex: 1 1 auto;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  grid-auto-rows: minmax(44px, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(4, clamp(34px, 6vh, 64px));
+  align-content: start;
   gap: clamp(3px, 0.45vw, 7px);
 }
 
@@ -443,7 +481,7 @@
   background: var(--lilac-light);
   color: var(--ink);
   font-family: "Bagel Fat One", sans-serif;
-  font-size: clamp(1rem, 2.5vh, 1.8rem);
+  font-size: clamp(14px, 2.7vh, 30px);
   cursor: pointer;
 }
 
@@ -453,7 +491,7 @@
 
 .letter-key--delete {
   background: var(--tangerine-light);
-  font-size: clamp(1.3rem, 3vh, 2.1rem);
+  font-size: clamp(14px, 2.7vh, 30px);
 }
 
 .initials-boxes.is-shaking {
@@ -488,9 +526,9 @@
 }
 
 @keyframes ribbon-jump {
-  0% { transform: translateY(0); }
-  45% { transform: translateY(-12px); }
-  100% { transform: translateY(0); }
+  0% { transform: translateY(-12%) scale(1.25); }
+  45% { transform: translateY(-24%) scale(1.4); }
+  100% { transform: translateY(-12%) scale(1.25); }
 }
 
 @keyframes gate-stamp {
@@ -543,72 +581,84 @@
   .finish-score-copy p {
     max-width: 13em;
     font-size: clamp(0.88rem, 2.2vh, 1.2rem);
+    white-space: normal;
   }
 
   .finish-finding {
     grid-column: 1;
     grid-row: 2;
     min-height: clamp(126px, 23vh, 220px);
-    gap: clamp(4px, 1vh, 9px);
-    padding: 12px 10px 8px;
+    gap: clamp(4px, 0.7vh, 7px);
+    padding: 8px 10px;
     border-radius: 14px;
   }
 
   .finish-finding h1 {
-    font-size: clamp(1.25rem, 3.8vh, 2.2rem);
+    font-size: clamp(1.25rem, 3.4vh, 2.2rem);
   }
 
   .finding-guard {
-    top: -12px;
+    top: clamp(-70px, -11.7vw, -40px);
     right: 12px;
-    width: clamp(42px, 12vw, 66px);
+    width: clamp(58px, 16vw, 86px);
   }
 
   .habit-example {
-    min-height: clamp(42px, 8vh, 72px);
+    min-height: clamp(38px, 8vh, 68px);
     gap: clamp(6px, 2vw, 12px);
   }
 
+  .habit-example.is-long {
+    gap: clamp(4px, 1.5vw, 7px);
+  }
+
+  .habit-example.is-long .gate-icon {
+    width: clamp(28px, 5.6vh, 42px);
+    height: clamp(34px, 6.7vh, 54px);
+  }
+
+  .habit-example.is-long .habit-arrow {
+    width: clamp(16px, 3.8vh, 24px);
+    height: clamp(22px, 5vh, 32px);
+  }
+
   .habit-example .gate-icon {
-    width: clamp(30px, 8vh, 62px);
-    height: clamp(40px, 10vh, 82px);
-    border-width: 3px;
+    width: clamp(32px, 6.7vh, 56px);
+    height: clamp(38px, 8vh, 68px);
   }
 
   .habit-arrow {
-    width: clamp(18px, 7vw, 36px);
-    height: clamp(16px, 4vh, 30px);
+    width: clamp(18px, 4.5vh, 30px);
+    height: clamp(24px, 6vh, 42px);
   }
 
   #habit-sentence,
   .habit-caught,
   .habit-caution {
     max-width: 100%;
-    font-size: clamp(14px, 2.25vh, 18px);
+    font-size: clamp(14px, 2vh, 17px);
   }
 
   .habit-caught,
   .habit-caution {
-    font-size: clamp(14px, 1.9vh, 16px);
+    font-size: clamp(14px, 1.8vh, 16px);
   }
 
   .finish-ribbon {
     grid-column: 1;
     grid-row: 3;
-    height: clamp(48px, 7vh, 64px);
+    height: clamp(56px, 9vh, 76px);
     grid-template-columns: repeat(20, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(20px, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
     gap: 2px;
     padding: 3px;
     border-radius: 8px;
   }
 
   .end-ribbon-tile .ribbon-gate-icon {
-    width: 72%;
-    height: 68%;
-    max-height: 26px;
-    border-width: 1px;
-    box-shadow: inset 0 0 0 1px var(--paper);
+    width: 85%;
+    max-height: 85%;
+    max-width: 85%;
   }
 
   .end-ribbon-tile.is-caught::before,
@@ -664,21 +714,19 @@
   }
 
   .initial-box {
-    width: 32px;
-    height: 28px;
-    font-size: 1rem;
+    width: clamp(40px, 11vw, 52px);
+    height: clamp(36px, 5vh, 46px);
   }
 
   .letter-pad {
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    grid-auto-rows: minmax(34px, 1fr);
+    grid-template-rows: repeat(4, clamp(34px, 6vh, 64px));
     gap: 3px;
   }
 
   .letter-key {
     border-width: 1px;
     border-radius: 5px;
-    font-size: clamp(14px, 2vh, 17px);
   }
 
   .letter-key--delete {
@@ -691,6 +739,17 @@
     min-height: 56px;
     padding: 6px 12px;
     font-size: clamp(1.35rem, 4vh, 2rem);
+  }
+}
+
+@media (max-width: 479px) {
+  .letter-pad {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(3, clamp(34px, 6vh, 64px));
+  }
+
+  .letter-key--delete {
+    grid-column: span 1;
   }
 }
 
@@ -720,30 +779,6 @@
     font-size: 13px;
   }
 
-  .finish-finding {
-    gap: 5px;
-    padding: 8px 12px;
-  }
-
-  .finish-finding h1 {
-    font-size: clamp(1.2rem, 5vh, 1.7rem);
-  }
-
-  .habit-example {
-    min-height: 50px;
-  }
-
-  .habit-example .gate-icon {
-    width: 36px;
-    height: 48px;
-  }
-
-  #habit-sentence,
-  .habit-caught,
-  .habit-caution {
-    font-size: 13px;
-  }
-
   .board-column {
     gap: 5px;
     padding: 6px;
@@ -761,14 +796,6 @@
     font-size: 13px;
   }
 
-  .letter-pad {
-    grid-auto-rows: minmax(34px, 1fr);
-    gap: 2px;
-  }
-
-  .letter-key {
-    font-size: 13px;
-  }
 
   .next-player {
     min-height: 42px;

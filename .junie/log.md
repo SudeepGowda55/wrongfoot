@@ -365,3 +365,44 @@ Files after the run:
 ```
 
 Outcome: worked. The structure is right and nothing scrolls on five sizes. Mashing keys or tapping on for 6 passes after the end no longer skips the screen or types initials. To send back: the pointed gate icon lost its outline and lilac on lilac is weak, the finding panel is mostly empty on wide screens, one board row stretches over the whole panel, the peeking guard is white instead of ink, narrow letter keys, passes outside the habit aren't dimmed.
+
+## slice-7b-end-polish
+
+- Started 23 Dec 02:41 IST
+
+```text
+Read .junie/guidelines.md first and follow it. The new end screen has the right structure. I played it on five sizes; please correct these points (src/end.css, src/endscreen.js, index.html; point 8 and 9 in src/stage.css / src/stage.js).
+
+1) Gate icons: the pointed one has lost its outline at the shoulders and the colours are not the gate colours. Draw all three icons as small inline SVGs made by one function in endscreen.js, used for the panel and for the 40 passes: shape filled with the real gate colour (tangerine #ff7a1a, lilac #b79bff, emerald #00a86b), an even thick ink outline all around, a small ink knob. No white inner frame.
+2) The finding panel is lilac and so is the middle gate. Make the panel's colour the light lilac #ddd0ff (light emerald #6fe0b0 when there is no habit).
+3) On wide screens the panel is mostly empty. Make the content fill it: heading about 7vh, icons about 24vh high, arrows to match, sentence about 4.2vh, caught sentence about 3vh. Use text-wrap: balance for the heading and the sentences, so that no single word is left on a line. At 844x390 keep it in proportion.
+4) "Pure chance gets about 27." must not break before "27." Keep it on one line on wide screens, or balance it in two lines.
+5) The peeking guard must be the same guard as in the game: ink body, white eyes with heavy lids, two hands holding the panel's edge. About twice as large as now on wide screens. Eyes closed when there is no habit.
+6) The 40 passes: the ones that are not part of the habit must be clearly dimmed (opacity 0.35) once the short intro animation is over, and the habit ones about 25% larger and raised. With no habit nothing is dimmed. On phones use more of the bar's height for the icons.
+7) Board: every row has the height of one eighth of the list, also when there is only one row, starting at the top. On phones the same with four rows per column. The rank number must be readable on the pink row (ink, full opacity). Letter pad: 7 columns x 4 rows on every size except screens lower than 480 px (9 x 3), so that keys are closer to squares; letters about 45% of the key height; empty initials boxes larger, with a pink underline in the next one to fill.
+8) On the play screen a caught player covers the guard's face. It must hit the belly: keep the player below the guard's mouth at all times while it bounces and falls. And keep the burst star behind the guard's body, about 1.6 times as wide as the guard, so that it is seen all around it.
+9) The second line in the bottom bar of the attract screen is too small: at least 16px on phones, 24px at 1280 wide, and on one line; if today's best has more entries than fit, show fewer (3 on phones, 5 on wide screens).
+
+Keep prefers-reduced-motion working, no scrolling at 1920x1080, 1280x800, 844x390, 390x844 and 360x640. Remove rules nothing uses. Run node --check on all js files and list what changed.
+```
+
+- Took 582 s, exit code 0
+- Session: `session-261223-024148-1ub3`
+
+Files after the run:
+
+```text
+ M index.html
+ M src/end.css
+ M src/endscreen.js
+ M src/stage.css
+ M src/ui.js
+ index.html       |  18 +++--
+ src/end.css      | 241 +++++++++++++++++++++++++++++++------------------------
+ src/endscreen.js |  60 +++++++++++---
+ src/stage.css    |  20 ++---
+ src/ui.js        |   3 +-
+ 5 files changed, 208 insertions(+), 134 deletions(-)
+```
+
+Outcome: worked, seven of nine points right. Two not: the passes outside the habit are still not dimmed (the drop-in animation keeps its end opacity and wins over the class), and the letter pad has 9 columns on upright phones instead of 7 and leaves space unused. Both go into the next run.

@@ -69,7 +69,8 @@
   }
 
   function renderAttractBoard() {
-    const rows = WF.board.today().slice(0, 5);
+    const rowLimit = window.matchMedia('(max-width: 480px)').matches ? 3 : 5;
+    const rows = WF.board.today().slice(0, rowLimit);
     attractBoardStatus.replaceChildren();
     if (rows.length === 0) {
       attractBoardStatus.textContent = "Be the first on today's board";
