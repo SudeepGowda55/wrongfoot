@@ -6,6 +6,8 @@ You get through when you go where the guard didn't expect you. It picks its gate
 
 **Play it: [wrongfoot.vercel.app](https://wrongfoot.vercel.app)**
 
+https://github.com/user-attachments/assets/fa377564-8c85-4a42-b963-7d1387b2f1ba
+
 ![The guard blocks the right gate](docs/play.png)
 
 A booth mini game for Category 3 (Event Mini Game) of the Cloud9 x JetBrains hackathon. The game code was written by Junie, the JetBrains coding agent. A second AI assistant, under the entrant's direction, wrote Junie's tasks and checked every result. [AI_SHOWCASE.md](AI_SHOWCASE.md) tells how that went, and [.junie/log.md](.junie/log.md) has every prompt, session id and outcome, failures included.
